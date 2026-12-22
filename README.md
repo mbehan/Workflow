@@ -2,11 +2,20 @@
 
 A working notebook and toolkit for building personal software with agents. Start with one Mac, make the process easy to repeat, and keep the useful parts portable across projects and providers.
 
-## What matters
+## How I use each tool
+
+| Tool | When I reach for it |
+| --- | --- |
+| **T3** | I plan work, review the backlog with Codex and give agents tasks they can tackle independently. I use it to manage several projects on my Mac and check in from my iPhone. |
+| **Xcode** | When I'm refining an iOS interaction, I work alongside Codex in the IDE. I can try a change in a preview, tweak the code myself and debug it on a device. |
+| **Obsidian** | I capture rough ideas and track progress. Each project has an inbox, and General is for new projects or ideas that span several of them. |
+| **Git and GitHub** | I keep specs, decisions and handoffs beside the code so the next agent can pick up the work. I review changes on their own branches before merging. |
+
+When I switch from T3 to Xcode or back, I ask the outgoing agent to update the project's handoff with what changed, what it checked and what to try next. I open the same branch and ask the next agent to read the handoff and inspect the diff. That way, it can continue without the previous chat.
+
+## Project principles
 
 - Keep one GitHub repository per project. Choose visibility separately for each. Workflow starts private.
-- Use T3 and Codex for everyday work. Move into Xcode for rapid iOS design iterations and hands-on edits.
-- Capture rough ideas in Obsidian. Keep current behaviour, decisions, specs and handoffs beside the code.
 - Let an agent start clear, low-risk work on a separate branch. Keep the decision to bring it into the main line with the project owner.
 - Learn from real apps and websites. Try changes in one project before making them defaults.
 
