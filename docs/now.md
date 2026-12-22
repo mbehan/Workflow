@@ -1,13 +1,13 @@
 # Current work
 
-**2026-12-22 · Local setup ready for review**
+**2026-12-22 · First local workflow accepted**
 
-The initial charter is on `main`. Review `workflow/local-setup` before integrating the local tools, working agreement and starters. Existing product repositories are untouched.
+The local tools, working agreement and starters are on `main`. Future Proof has a separate pilot branch for adopting the project guide and handoff.
 
 - **Mac baseline** T3 Code Beta 0.1.17, Codex CLI 0.177.4, Obsidian 1.15.1, Xcode 27.3 and Python 3.9.6. These are observations, not version requirements.
 - **Verified** GitHub SSH and the private repository, Codex sign-in, Obsidian note creation and index links, Xcode workspace discovery from T3, and a successful Obsidian Vault Read inside Xcode after importing the [local bridge](xcode-obsidian.md). The global developer directory points to Command Line Tools. The Xcode bridge uses its own developer directory.
 - **Scope** The starter ran in preview against existing iOS and web projects. Automated tests use disposable Git repositories. No product build, release, unattended job or network change was part of this setup.
-- **Next** After review, try one real pickup in a project of your choice. Confirm a fresh session can find the note and verify one change without reading the original conversation. Note what was missing or unnecessary in the Workflow inbox.
+- **Next** Try one Future Proof inbox pickup on a review branch. Confirm a fresh session can verify the change using the checked-in context. Note what was missing or unnecessary in the Workflow inbox.
 - **Later** Try a spec handoff between sessions, verify the iPhone round trip, test access away from the LAN, then repeat setup on a clean Mac.
 
 ## Maintaining this repository
