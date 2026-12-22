@@ -45,7 +45,7 @@ Once I've enabled automation for a project, its inbox can start work in T3 in tw
 
 I can add `#ready` from my iPhone. With the same Obsidian vault open on both devices, iCloud syncs the edit to the Mac. A background job checks the Mac's inbox through Obsidian's local API and sends T3 a webhook once the edit settles. T3 reads the item from the vault. The Mac needs to be awake with Obsidian open.
 
-With [PR feedback enabled](docs/inbox-automation.md#follow-up-on-github-feedback), I can ask a question or request a change directly on GitHub. T3 wakes the agent to reply or push a follow-up commit to the same PR. I review and merge when ready. See [how to review or take over an agent branch](docs/workflow.md#review-or-take-over-an-agent-branch) and the [inbox automation runbook](docs/inbox-automation.md) for setup and pause instructions.
+With [PR feedback enabled](docs/inbox-automation.md#follow-up-on-github-feedback), I can ask a question or request a change directly on GitHub. T3 can wake the agent for feedback from another GitHub account. When I share the agent’s GitHub login, I ask the original T3 thread to read my comments and follow up on the same PR. I review and merge when ready. See [how to review or take over an agent branch](docs/workflow.md#review-or-take-over-an-agent-branch) and the [inbox automation runbook](docs/inbox-automation.md) for setup and pause instructions.
 
 ## Run locally
 

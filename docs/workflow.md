@@ -45,7 +45,7 @@ Append the branch and “in progress” to the one inbox item. Use Obsidian's la
 
 ## Review on GitHub
 
-With [PR feedback enabled](inbox-automation.md#follow-up-on-github-feedback), leave a comment on the PR or a specific line. Submit pending reviews so the agent can see them. The agent answers questions, asks about ambiguous requests and verifies clear changes on the existing PR branch. The inbox item stays in review. The owner resolves conversations and decides when to merge.
+With [PR feedback enabled](inbox-automation.md#follow-up-on-github-feedback), leave a comment on the PR or a specific line. Post single comments directly or submit a pending review. If you share T3’s GitHub login, prompt the original thread to check the PR after posting. The agent answers questions, asks about ambiguous requests and verifies clear changes on the existing PR branch. The inbox item stays in review. The owner resolves conversations and decides when to merge.
 
 Before taking ownership, stop the PR watch in the original T3 thread and wait for any active edits to finish.
 

@@ -17,7 +17,7 @@ Read [current work](docs/now.md), inspect Git status and follow the relevant [de
 
 ## GitHub feedback
 
-When enabled, check existing feedback after handoff and watch the explicit PR in T3 with `until="merged"`. On a wake, read that PR and skip inbox pickup. Handle only new, in-scope requests from the configured owner. Prefix replies with **Agent update** and ignore those replies and duplicates. Ask about ambiguity on GitHub. Verify the open PR, branch and clean isolated worktree before editing. Test changes and recheck the remote head before pushing to the same branch. Report the commit and checks on the PR. Pause if ownership is unclear. Never force-push or merge. Stop watching before a manual takeover.
+When enabled, check existing feedback after handoff and watch the explicit PR in T3 with `until="merged"`. On a wake or a prompt to address feedback, read that PR and skip inbox pickup. T3 skips comment wakes from its own GitHub login, so an owner sharing that login can prompt the original thread directly. Handle only new, in-scope requests from the configured owner. Prefix replies with **Agent update** and ignore those replies and duplicates. Ask about ambiguity on GitHub. Verify the open PR, branch and clean isolated worktree before editing. Test changes and recheck the remote head before pushing to the same branch. Report the commit and checks on the PR. Pause if ownership is unclear. Never force-push or merge. Stop watching before a manual takeover.
 
 ## Handoff
 
