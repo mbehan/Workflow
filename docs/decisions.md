@@ -1,0 +1,17 @@
+# Decisions
+
+## 2026-12-22 · Adopt a separate branch for every pickup
+
+An agent can act on a clear, low-risk task without a planning round. The owner still needs a review point before the main line changes. Use a fresh branch per task and leave merging to the owner. Prioritise a manual `#ready` mark, while allowing sufficiently clear unmarked items. Revisit the claiming mechanism if concurrent sessions collide.
+
+## 2026-12-22 · Keep project history in Git and ideas in Obsidian
+
+One note per project helps a session focus and avoids having to tag every thought. A general inbox gives new ideas somewhere to land. Keep specs, development and release instructions, priorities, decisions and active work in Markdown beside the relevant code so another session can resume without access to the vault. A branch reference in Obsidian connects the two without copying private notes into Git.
+
+## 2026-12-22 · Start locally and check on demand
+
+T3 and Codex already reach the local tools. Keep the Mac as the execution environment and use Xcode directly for rapid UI work. Check inboxes during project sessions. A scheduled worker would need a separate policy for claims, unattended permissions and notifications. Revisit only if work is regularly missed. Keep provider-specific setup out of product specs so another agent can take over.
+
+## 2026-12-22 · Copy starters selectively
+
+Existing repos have useful design references and project-specific runbooks. Overwriting them would lose context. Preview changes and create missing files only. The cost is a manual comparison when shared guidance changes. Consider an update tool if that becomes frequent.
