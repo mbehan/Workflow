@@ -1,0 +1,48 @@
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock
+
+
+SPEC = importlib.util.spec_from_file_location(
+    "inbox_trigger", Path(__file__).resolve().parents[1] / "scripts/inbox-trigger.py"
+)
+trigger = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(trigger)
+
+
+class InboxTriggerTests(unittest.TestCase):
+    def test_only_eligible_ready_checkboxes(self):
+        note = (
+            "## Ideas\n"
+            "- [ ] Candidate #ready\n"
+            "- [x] Finished #ready\n"
+            "- [ ] Discussion #ready #discuss\n"
+            "- [ ] Already claimed #ready · In progress on branch\n"
+            "- [ ] Use the literal `#ready` tag\n"
+            "- [ ] Subtag #ready/later\n"
+            "```md\n- [ ] Code example #ready\n```\n"
+            "## In review\n- [ ] Review #ready\n"
+            "## Completed\n- [ ] Old #ready\n"
+        )
+        self.assertEqual(trigger.ready_items(note), trigger.ready_items("- [ ] Candidate #ready"))
+
+    def test_baseline_settle_dedupe_and_retry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            note = Path(directory) / "inbox.md"
+            state = Path(directory) / "state.json"
+            send = Mock()
+            note.write_text("- [ ] Existing #ready\n")
+            trigger.check(note.read_text, state, send)
+            send.assert_not_called()
+            note.write_text(note.read_text() + "- [ ] New #ready\n")
+            trigger.check(note.read_text, state, send)
+            send.assert_not_called()
+            send.side_effect = OSError("relay offline")
+            with self.assertRaises(OSError):
+                trigger.check(note.read_text, state, send)
+            send.side_effect = None
+            trigger.check(note.read_text, state, send)
+            trigger.check(note.read_text, state, send)
+            self.assertEqual(send.call_count, 2)
