@@ -43,6 +43,26 @@ Append the branch and “in progress” to the one inbox item. Use Obsidian's la
 
 **Sites and services.** Start with a reproducible local route or isolated test case. Check affected screen sizes and interactions, or the service contract and failure path. Keep production credentials and live data out of examples. Use the project's release guide for deployments.
 
+## Review or take over an agent branch
+
+T3 can leave an agent's branch checked out in a separate Git worktree. Git allows only one worktree to have that branch checked out by name. Use `git worktree list` to see which checkout holds it and `git status --short --branch` to check your own checkout before switching.
+
+| Intention | From your checkout |
+| --- | --- |
+| Review the agent's work | `git switch --detach <branch>` |
+| Experiment independently | `git switch -c review/<name> <branch>` |
+| Take ownership of the branch | Detach the agent's worktree, then run `git switch <branch>`. |
+
+A detached checkout stays at the commit you selected. Use it to inspect, build or run the change. Create a review branch before making commits you intend to keep. If you only have the branch on GitHub, fetch it first and use `origin/<branch>` as the starting point for review or experimentation. In Xcode, confirm the open project belongs to the checkout you switched.
+
+To take ownership, wait for the agent to stop and check its worktree for uncommitted changes. Agree how to preserve any changes before switching. Once the handoff is clear and both checkouts are clean, run the following from your own checkout, substituting the path from `git worktree list` and the branch name.
+
+```sh
+git -C "/path/to/agent-worktree" status --short --branch
+git -C "/path/to/agent-worktree" switch --detach
+git switch <branch>
+```
+
 ## Finish and learn
 
 Verify the outcome, review the diff and commit only work for the task. Record the result, tests, gaps and next action in the project's handoff. Leave the branch for owner review and mark the item “in review” with a branch or review link. Keep it unchecked until the owner accepts the result. For abandoned work, clear the claim and preserve the useful findings. Never merge automatically.

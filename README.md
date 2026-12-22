@@ -45,7 +45,7 @@ Once I've enabled automation for a project, its inbox can start work in T3 in tw
 
 I can add `#ready` from my iPhone. With the same Obsidian vault open on both devices, iCloud syncs the edit to the Mac. A background job checks the Mac's inbox through Obsidian's local API and sends T3 a webhook once the edit settles. T3 reads the item from the vault. The Mac needs to be awake with Obsidian open.
 
-I review the branch or PR before merging. See the [inbox automation runbook](docs/inbox-automation.md) for setup, verification and pause instructions.
+I review the branch or PR before merging. See [how to review or take over an agent branch](docs/workflow.md#review-or-take-over-an-agent-branch) and the [inbox automation runbook](docs/inbox-automation.md) for setup and pause instructions.
 
 ## Run locally
 
