@@ -18,6 +18,7 @@ When I switch from T3 to Xcode or back, I ask the outgoing agent to update the p
 - Keep one GitHub repository per project. Choose visibility separately for each. Workflow starts private.
 - Let an agent start clear, low-risk work on a separate branch. Keep the decision to bring it into the main line with the project owner.
 - Learn from real apps and websites. Try changes in one project before making them defaults.
+- Share reusable procedures here. Keep each project’s setup and results with that project or in local configuration.
 
 The first milestone is a documented local setup and a complete trip from an inbox idea to a reviewable change. Later experiments include access away from the local network, a fresh Mac setup and other agent providers.
 

@@ -6,12 +6,12 @@ Use this list on a new Mac or when a T3 session loses a tool. The current baseli
 
 1. Install Git, Python 3.9+ and full Xcode. Launch Xcode to finish installing components. Install T3 Code, Codex CLI and Obsidian. The checker looks for apps in `/Applications`.
 2. Configure a Git author name and email appropriate for GitHub. Register this Mac's SSH public key on the intended account. Run `ssh -T git@github.com` and check the username in the greeting. GitHub may exit with status 1 even on a successful greeting.
-3. Clone the private repo and sign in to Codex with the existing ChatGPT account.
+3. Clone your Workflow repository and sign in to Codex. Replace the example clone URL with your own.
 
 ```sh
 mkdir -p ~/dev/active
 cd ~/dev/active
-git clone git@github.com:mbehan/Workflow.git
+git clone git@github.com:YOUR-ACCOUNT/Workflow.git
 cd Workflow
 codex login
 codex login status
