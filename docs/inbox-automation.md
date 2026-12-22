@@ -70,3 +70,13 @@ Use the following instructions for both triggers. Leaving items untagged keeps t
 > Implement the item, review the diff, run relevant checks and commit the change. Once the agreed outcome is met and the relevant checks pass, use T3 to open a ready-for-review PR from the new branch into the verified integration branch. Include a short summary, checks actually run and any remaining manual verification. Reuse an existing PR for the same branch on retry. Use the latest note version to mark the item in review with the PR link. Keep it unchecked until the owner accepts it. If work is incomplete, a required check failed or PR creation is unavailable, report the blocker and preserve the branch. Keep merges, releases and deployment with the owner.
 
 Run the task once with no eligible items and check that it exits without a claim or code change. Then nominate a real, well-scoped task using `#ready`. Verify the claim, branch, checks and handoff before broadening eligibility. Branch isolation in this pilot relies on the task instructions and T3’s isolated checkout. Remote branch protection can provide an independent check where it is configured.
+
+## Trial a scheduled exploration mode
+
+Keep the webhook task focused on explicit `#ready` pickup. A separate scheduled session can look for useful progress while the owner is away. Choose the schedule per project. Start with one inbox item per run.
+
+- **Experiment.** For a clear, reversible idea, claim the item with a version-checked edit before doing implementation work. Use a fresh branch in an isolated checkout. Record what you tried, the checks you ran, and what the owner can try next. Leave an exploratory result on its branch. Open a PR if it meets the completion criteria above.
+- **Clarify.** For an idea that needs a decision, read the code and specs and write the question that would unblock it, with a recommendation. Treat `#discuss` items as clarification work. Leave those items unclaimed.
+- **Hand off.** Collect results in a `For review` section in the same project inbox. Reference the original item and link the branch, PR or spec if there is one. Put longer findings beside the code. Skip items that already have an owner or are waiting for review or a decision. Avoid repeating a question unless something material has changed.
+
+Once the quality of several runs has been reviewed, raise the project’s item limit. Finish the handoff for each item before taking another. Continue while there is meaningful progress to make and enough time and context to verify and record the next result. Stop when the remaining items need answers, the budget is nearly used, or there is nothing substantive to add.
