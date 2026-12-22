@@ -1,6 +1,6 @@
 # Inbox automation pilot
 
-Choose one project for the pilot and configure its triggers locally. Both triggers run the same read-only workflow in T3. The agent reads the inbox over Obsidian MCP and recommends at most one task. It leaves the note and checkout untouched. Scheduled triage may suggest an untagged task. Change-triggered triage looks only for `#ready`.
+Choose one project for the pilot and configure its triggers locally. Start both triggers in read-only mode in T3. The agent reads the inbox over Obsidian MCP and recommends at most one task. It leaves the note and checkout untouched. Scheduled triage may suggest an untagged task. Change-triggered triage looks only for `#ready`.
 
 ## Weekday check
 
@@ -57,6 +57,16 @@ Check the job with `launchctl print "gui/$(id -u)/local.workflow.${project_key}.
 
 To pause the local runner, use `launchctl bootout "gui/$(id -u)/local.workflow.${project_key}.inbox"`. Disable the T3 tasks separately. To keep the runner paused across logins, move its plist out of `~/Library/LaunchAgents`. Rotate the webhook URL in T3 if it is exposed.
 
-## Before enabling unattended pickup
+## Enable unattended pickup
 
-First verify delivery from iPhone and review several triage reports. The next trial can explicitly allow one `#ready` item to be claimed using Obsidian's version token before any edits. Pick work with an observable check, use a separate checkout and leave the result on a review branch. Record blockers on the item. Keep the owner in charge of merging.
+Start with read-only triage. After you've verified an iPhone edit through the full path and reviewed the triage results, opt in by editing the task prompts in T3. Keep the existing schedules. Store the real inbox path, remote and integration branch in the project’s T3 configuration.
+
+Use the following instructions for both triggers. Leaving items untagged keeps them available for interactive planning. Add `#ready` to nominate an item for automatic pickup.
+
+> Read the project inbox with Obsidian MCP and choose at most one unchecked, unclaimed `#ready` item. Skip `#discuss`, blocked and in-review items. If nothing qualifies, stop without making changes. Exercise judgement on ordinary implementation choices. Report ambiguity that would materially change the outcome.
+>
+> Before editing project files, verify the expected origin and create a fresh task branch from the current integration branch in an isolated checkout. Confirm the checkout is clean. Re-read the inbox and claim the item using Obsidian’s current version token. If the branch or claim cannot be established, stop. Keep the primary checkout available to the owner.
+>
+> Implement the item, review the diff, run relevant checks and commit the change. Push only the new task branch to the project’s origin. Use the latest note version to mark the item in review with the branch link. Keep it unchecked until the owner accepts it. Report any limitations or manual checks in T3. If blocked, record the reason and preserve the branch for review. Keep merges, releases and deployment with the owner.
+
+Run the task once with no eligible items and check that it exits without a claim or code change. Then nominate a real, well-scoped task using `#ready`. Verify the claim, branch, checks and handoff before broadening eligibility. Branch isolation in this pilot relies on the task instructions and T3’s isolated checkout. Remote branch protection can provide an independent check where it is configured.
