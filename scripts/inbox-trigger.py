@@ -24,7 +24,7 @@ def ready_items(note):
         heading = re.match(r"^#{1,6}\s+(.+)", line)
         if heading:
             eligible_section = heading[1].strip().lower() not in {
-                "in progress", "in review", "completed"
+                "in progress", "in review", "for review", "blocked", "completed"
             }
         item = re.match(r"^\s*[-*+]\s+\[ \]\s+(.+)", line)
         if not eligible_section or not item:
@@ -32,7 +32,8 @@ def ready_items(note):
         body = item[1].strip()
         tags = set(re.findall(r"(?<![\w/])#([\w/-]+)", re.sub(r"`[^`]*`", "", body)))
         if "ready" in tags and "discuss" not in tags and not re.search(
-            r"\b(?:in progress on|in review on)\b", body, re.IGNORECASE
+            r"\b(?:in progress on|in review on|blocked on)\b|·\s*\*{0,2}blocked\b",
+            body, re.IGNORECASE
         ):
             items.add(hashlib.sha256(body.encode()).hexdigest())
     return sorted(items)
