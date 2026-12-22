@@ -43,6 +43,10 @@ codex mcp add obsidian --url https://127.0.0.1:27124/mcp/ --bearer-token-env-var
 
 Use the plugin's actual URL if different. Keep the service local. Treat the key as vault access. The project filter in our guide is a working convention, not a permission boundary.
 
+### Obsidian inside Xcode
+
+Xcode’s built-in Codex agent uses a separate configuration. See [Connect Xcode’s Codex agent to Obsidian](xcode-obsidian.md) for the plug-in recipe and a live verification prompt.
+
 ## Verify the whole path
 
 Run `./workflow doctor` from this checkout. Exit code 0 means the expected tools and local configuration were detected. It doesn't contact GitHub, test the API key, start apps or change settings. Start a fresh T3 session after configuration changes.
