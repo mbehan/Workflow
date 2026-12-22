@@ -10,6 +10,10 @@ The local tools, working agreement and starters are on `main`. Keep adoption sta
 - **Next** Try one inbox pickup in an adopting project on a review branch. Confirm a fresh session can verify the change using the checked-in context. Note what was missing or unnecessary in the Workflow inbox.
 - **Later** Try a spec handoff between sessions, verify the iPhone round trip, test access away from the LAN, then repeat setup on a clean Mac.
 
+## Inbox automation
+
+The [pilot runbook](inbox-automation.md) covers scheduled triage and change-triggered triage. The scheduled task, webhook delivery and Mac inbox read have been exercised. Keep each project's rollout and verification status in the private Workflow inbox.
+
 ## Maintaining this repository
 
 Use the checks in [the agent guide](../AGENTS.md). Compare template changes against one real project in preview. Inspect the complete diff for personal data before pushing a review branch. The owner reviews and integrates it. Adopters choose which updates to copy. If a change fails, revert the affected commit through review and check any projects that already adopted it. There is no packaged release or deployment yet.

@@ -1,0 +1,84 @@
+# Inbox automation pilot
+
+Choose one project for the pilot and configure its triggers locally. Start both triggers in read-only mode in T3. The agent reads the inbox over Obsidian MCP and recommends at most one task. It leaves the note and checkout untouched. Scheduled triage may suggest an untagged task. Change-triggered triage looks only for `#ready`.
+
+## Weekday check
+
+Create a T3 scheduled task in the project. Choose a cadence that fits the project, such as 09:00 on weekdays. Use a fresh session and a separate thread from your current chat. Give it the project's inbox path and ask it to skip completed, claimed, in-review and `#discuss` items. Ask for the suggested task, how to verify it and any unresolved decision. If the vault is unavailable, the run should report that. Disable the task in T3 to pause it.
+
+## From iPhone edit to Mac trigger
+
+Open the same iCloud vault in Obsidian on both devices. Keep Obsidian open on the Mac with the Local REST API plug-in active and the API key available in the user's macOS launch environment as `OBSIDIAN_API_KEY`. The Mac runner checks the inbox through the plug-in every 30 seconds. This reads the vault Obsidian has open and avoids granting a background process direct access to iCloud Drive. The agent still uses `vault_read` for triage.
+
+The first check records a baseline. A newly ready item must appear in two consecutive checks before the runner sends a webhook. Edits to unrelated items produce no signal. The state survives restarts, so changes that synced while the Mac was asleep can be caught after wake. Timing depends on iCloud sync, the Mac being awake, and Obsidian having loaded the edit. The runner sends only `{"event":"inbox-ready"}`. T3 reads the actual item locally. Claim, review and blocker status edits should remove the item from the eligible set, even if its `#ready` tag stays. To drain several ready items in a future pilot, use an explicit run limit and re-read the queue between items.
+
+Create a second T3 task with a webhook trigger and the read-only prompt. Set it to consider only `#ready` and coalesce repeated signals for two minutes. T3 Connect must have remote access and task-run permission for the Mac. Choose a unique local project key and save the webhook URL privately as `.local/inbox-trigger/PROJECT-KEY.webhook` with file mode 600. Use the same key below for the state, logs and LaunchAgent. The URL is a bearer credential. An HTTP 202 from the relay means it accepted the delivery. Check T3's delivery history and the agent's transcript to confirm that the task ran. [T3 webhook delivery](https://github.com/pingdotgg/t3code/discussions/14733)
+
+Run the following from the Workflow checkout to install the local job after saving the webhook URL. Replace the example project key and inbox path with your local values. It copies the runner to `.local` so switching Git branches doesn't interrupt the pilot.
+
+```sh
+project_key="example-app"
+inbox_path="Inboxes/Example App.md"
+python3 - "$project_key" "$inbox_path" <<'PY'
+from pathlib import Path
+import plistlib
+import re
+import shutil
+import sys
+
+project_key, inbox_path = sys.argv[1:]
+if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", project_key):
+    raise SystemExit("Use lowercase letters, digits and hyphens in the project key.")
+
+local = Path(".local/inbox-trigger").resolve()
+hook = local / f"{project_key}.webhook"
+if not hook.is_file() or hook.stat().st_mode & 0o077:
+    raise SystemExit("Create the webhook file with mode 600 first.")
+runner = local / "inbox-trigger.py"
+shutil.copyfile("scripts/inbox-trigger.py", runner)
+label = f"local.workflow.{project_key}.inbox"
+folder = Path.home() / "Library/LaunchAgents"
+folder.mkdir(exist_ok=True)
+with (folder / f"{label}.plist").open("xb") as file:
+    plistlib.dump({
+        "Label": label,
+        "ProgramArguments": [sys.executable, str(runner), inbox_path,
+                             str(local / f"{project_key}-state.json"), str(hook)],
+        "StartInterval": 30,
+        "RunAtLoad": True,
+        "StandardOutPath": str(local / f"{project_key}.log"),
+        "StandardErrorPath": str(local / f"{project_key}.err.log"),
+    }, file)
+PY
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.workflow.${project_key}.inbox.plist"
+```
+
+Check the job with `launchctl print "gui/$(id -u)/local.workflow.${project_key}.inbox"`. The first run should exit with code 0 and create the state file. Add a new unchecked `#ready` item from the iPhone. Check that the edit appears in Obsidian on the Mac, the runner logs one signal, and the T3 transcript shows the agent using `vault_read`. Repeat an unrelated edit to check it doesn't trigger another run. If the relay accepts the signal and no run appears, check the webhook delivery and Mac connection in T3. The weekday check remains available.
+
+To pause the local runner, use `launchctl bootout "gui/$(id -u)/local.workflow.${project_key}.inbox"`. Disable the T3 tasks separately. To keep the runner paused across logins, move its plist out of `~/Library/LaunchAgents`. Rotate the webhook URL in T3 if it is exposed.
+
+## Enable unattended pickup
+
+Start with read-only triage. After you've verified an iPhone edit through the full path and reviewed the triage results, opt in by editing the task prompts in T3. Keep the existing schedules. Store the real inbox path, remote and integration branch in the project’s T3 configuration.
+
+Use the following instructions for both triggers. Leaving items untagged keeps them available for interactive planning. Add `#ready` to nominate an item for automatic pickup.
+
+> Read the project inbox with Obsidian MCP and choose at most one unchecked, unclaimed `#ready` item. Skip `#discuss`, blocked and in-review items. If nothing qualifies, stop without making changes. Exercise judgement on ordinary implementation choices. Report ambiguity that would materially change the outcome.
+>
+> Before editing project files, verify the expected origin and create a fresh task branch from the current integration branch in an isolated checkout. Confirm the checkout is clean. Re-read the inbox and claim the item using Obsidian’s current version token. If the branch or claim cannot be established, stop. Keep the primary checkout available to the owner.
+>
+> Implement the item, review the diff, run relevant checks and commit the change. Once the agreed outcome is met and the relevant checks pass, use T3 to open a ready-for-review PR from the new branch into the verified integration branch. Include a short summary, checks actually run and any remaining manual verification. Reuse an existing PR for the same branch on retry. Use the latest note version to mark the item in review with the PR link. Keep it unchecked until the owner accepts it. If work is incomplete, a required check failed or PR creation is unavailable, report the blocker and preserve the branch. Keep merges, releases and deployment with the owner.
+
+Git transport and PR creation use separate authentication. If a branch push succeeds but PR creation reports missing credentials, connect GitHub under **T3 → Settings → Source control & issues → GitHub** on the environment running the task, then use **Rescan**. Give the connection access only to the repositories and permissions it needs. Keep tokens out of the repo and Obsidian. [T3 source-control authentication](https://github.com/pingdotgg/t3code/blob/main/docs/user/source-control.md)
+
+Run the task once with no eligible items and check that it exits without a claim or code change. Then nominate a real, well-scoped task using `#ready`. Verify the claim, branch, checks and handoff before broadening eligibility. Branch isolation in this pilot relies on the task instructions and T3’s isolated checkout. Remote branch protection can provide an independent check where it is configured.
+
+## Trial a scheduled exploration mode
+
+Keep the webhook task focused on explicit `#ready` pickup. A separate scheduled session can look for useful progress while the owner is away. Choose the schedule per project. Start with one inbox item per run.
+
+- **Experiment.** For a clear, reversible idea, claim the item with a version-checked edit before doing implementation work. Use a fresh branch in an isolated checkout. Record what you tried, the checks you ran, and what the owner can try next. Leave an exploratory result on its branch. Open a PR if it meets the completion criteria above.
+- **Clarify.** For an idea that needs a decision, read the code and specs and write the question that would unblock it, with a recommendation. Treat `#discuss` items as clarification work. Leave those items unclaimed.
+- **Hand off.** Collect results in a `For review` section in the same project inbox. Reference the original item and link the branch, PR or spec if there is one. Put longer findings beside the code. Skip items that already have an owner or are waiting for review or a decision. Avoid repeating a question unless something material has changed.
+
+Once the quality of several runs has been reviewed, raise the project’s item limit. Finish the handoff for each item before taking another. Continue while there is meaningful progress to make and enough time and context to verify and record the next result. Stop when the remaining items need answers, the budget is nearly used, or there is nothing substantive to add.
