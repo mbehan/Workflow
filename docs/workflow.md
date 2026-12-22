@@ -9,7 +9,7 @@
 | “Spec this out first.” | Explore the user journey and constraints. Write a reviewable spec, identify open questions and stop before implementation. |
 | “Let's adjust this screen in Xcode.” | Agree the surface being edited, make one visible change, preview it and get feedback. |
 
-A specific request takes precedence over browsing the backlog. Check for new ideas when looking for work or returning to open-ended project work. There is no background polling. If the vault is unavailable, report that and continue any explicitly assigned work from the repo.
+A specific request takes precedence over browsing the backlog. For “what next?” and pickup requests, start with the project inbox using Obsidian’s `vault_read` MCP tool. The server is `obsidian` in T3 and `obsidian-vault` in Xcode. There is no background polling. If the tool is unavailable, say so. Use verified repo context for suggestions and continue explicitly assigned work from the repo.
 
 ## Capture and choose
 
