@@ -34,6 +34,19 @@ An inbox is a note. Agents discover it through the project's guide or an explici
 
 For actual pickup before adoption, point the agent to [the working agreement](docs/workflow.md) in this checkout and ask it to follow the claim, branch and review steps.
 
+## Start work from Obsidian
+
+Once I've enabled automation for a project, its inbox can start work in T3 in two ways. I configure the tasks per project in **T3 → Settings → Scheduled tasks**.
+
+| Mode | What starts it | What the agent does |
+| --- | --- | --- |
+| **Triggered pickup** | I add `#ready` to an unchecked inbox item. | Claims one ready item, works on a fresh branch and opens a PR for me when it can verify the change. |
+| **Scheduled exploration** | T3 starts a run at a time I choose, such as overnight. | Can try an untagged idea on its own branch or leave a question in the inbox's **For review** section. I can pick up the result interactively later. |
+
+I can add `#ready` from my iPhone. With the same Obsidian vault open on both devices, iCloud syncs the edit to the Mac. A background job checks the Mac's inbox through Obsidian's local API and sends T3 a webhook once the edit settles. T3 reads the item from the vault. The Mac needs to be awake with Obsidian open.
+
+I review the branch or PR before merging. See the [inbox automation runbook](docs/inbox-automation.md) for setup, verification and pause instructions.
+
 ## Run locally
 
 ```sh
