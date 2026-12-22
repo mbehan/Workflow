@@ -43,6 +43,12 @@ Append the branch and “in progress” to the one inbox item. Use Obsidian's la
 
 **Sites and services.** Start with a reproducible local route or isolated test case. Check affected screen sizes and interactions, or the service contract and failure path. Keep production credentials and live data out of examples. Use the project's release guide for deployments.
 
+## Review on GitHub
+
+With [PR feedback enabled](inbox-automation.md#follow-up-on-github-feedback), leave a comment on the PR or a specific line. Submit pending reviews so the agent can see them. The agent answers questions, asks about ambiguous requests and verifies clear changes on the existing PR branch. The inbox item stays in review. The owner resolves conversations and decides when to merge.
+
+Before taking ownership, stop the PR watch in the original T3 thread and wait for any active edits to finish.
+
 ## Review or take over an agent branch
 
 T3 can leave an agent's branch checked out in a separate Git worktree. Git allows only one worktree to have that branch checked out by name. Use `git worktree list` to see which checkout holds it and `git status --short --branch` to check your own checkout before switching.

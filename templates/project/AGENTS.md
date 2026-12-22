@@ -15,6 +15,10 @@ Read [current work](docs/now.md), inspect Git status and follow the relevant [de
 - Before any pickup edits, create a fresh branch from the agreed base. Protect manual edits. Use a separate checkout if the current one is busy. Record the branch next to the item using a version-checked edit before starting. On conflict, re-read and check ownership.
 - Verify, update the handoff, and leave the change on its branch for owner review. Keep the item open until accepted. Never merge inbox work yourself. Publication, releases and changes to accounts, access or production require explicit direction.
 
+## GitHub feedback
+
+When enabled, check existing feedback after handoff and watch the explicit PR in T3 with `until="merged"`. On a wake, read that PR and skip inbox pickup. Handle only new, in-scope requests from the configured owner. Prefix replies with **Agent update** and ignore those replies and duplicates. Ask about ambiguity on GitHub. Verify the open PR, branch and clean isolated worktree before editing. Test changes and recheck the remote head before pushing to the same branch. Report the commit and checks on the PR. Pause if ownership is unclear. Never force-push or merge. Stop watching before a manual takeover.
+
 ## Handoff
 
 For rapid iteration, make one visible change and verify it before the next. For a spec handoff, record outcome, limits, acceptance checks and unresolved choices. Update affected guidance when behaviour changes. Preserve rationale for major choices and superseded decisions. Keep private notes and credentials out of Git.
