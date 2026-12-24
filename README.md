@@ -34,6 +34,37 @@ An inbox is a note. Agents discover it through the project's guide or an explici
 
 For actual pickup before adoption, point the agent to [the working agreement](docs/workflow.md) in this checkout and ask it to follow the claim, branch and review steps.
 
+## Capture a thought by voice
+
+I can capture several ideas in one Siri recording. My iPhone Shortcut saves the transcript as a new Markdown note in Obsidian.
+
+```mermaid
+flowchart TD
+    voice["I dictate a note to Siri"] --> shortcut["My Shortcut saves it in Obsidian"]
+    shortcut -->|iCloud sync to my Mac| triage["T3 sorts each idea"]
+    triage -->|Feature or bug| inbox["Project inbox"]
+    triage -->|New or unclear idea| ideas["Ideas note"]
+```
+
+Each entry links back to the transcript. T3 checks that every idea was filed before marking the original `#triaged`. Project tasks stay unchecked and untagged until I decide what to pick up. [Set up transcript triage](docs/inbox-automation.md#triage-transcripts-from-iphone-shortcuts).
+
+## From inbox to review
+
+```mermaid
+flowchart TD
+    ask["I ask T3 to pick up a task"] --> claim["The agent claims one eligible item on a fresh branch"]
+    ready["I add #ready in Obsidian"] -->|With automation enabled| claim
+    claim --> work["The agent makes and checks the change"]
+    work -->|Interactive pickup| review["I review the change"]
+    work -->|Automated pickup| pr["The agent opens a PR"]
+    pr --> review
+    review -->|Refine an iOS interaction| xcode["I try it in Xcode and adjust it with Codex"]
+    xcode --> review
+    review -->|Approved| merge["I merge the branch"]
+```
+
+For hands-on iOS work, I [take over the branch](docs/workflow.md#review-or-take-over-an-agent-branch) before editing in Xcode. The inbox item stays open through review.
+
 ## Start work from Obsidian
 
 Once I've enabled automation for a project, its inbox can start work in T3 in two ways. I configure the tasks per project in **T3 → Settings → Scheduled tasks**.
@@ -46,10 +77,6 @@ Once I've enabled automation for a project, its inbox can start work in T3 in tw
 I can add `#ready` from my iPhone. With the same Obsidian vault open on both devices, iCloud syncs the edit to the Mac. A background job checks the Mac's inbox through Obsidian's local API and sends T3 a webhook once the edit settles. T3 reads the item from the vault. The Mac needs to be awake with Obsidian open.
 
 With [PR feedback enabled](docs/inbox-automation.md#follow-up-on-github-feedback), I can ask a question or request a change directly on GitHub. T3 can wake the agent for feedback from another GitHub account. When I share the agent’s GitHub login, I ask the original T3 thread to read my comments and follow up on the same PR. I review and merge when ready. See [how to review or take over an agent branch](docs/workflow.md#review-or-take-over-an-agent-branch) and the [inbox automation runbook](docs/inbox-automation.md) for setup and pause instructions.
-
-## Capture a thought by voice
-
-An iPhone Shortcut can save a Siri transcription as a Markdown note in Obsidian. Once it syncs to the Mac, a T3 agent can sort project features and bugs into their inboxes and file early ideas in an ideas note. It links back to the original and marks it `#triaged` after filing. [Set up transcript triage](docs/inbox-automation.md#triage-transcripts-from-iphone-shortcuts).
 
 ## Run locally
 
