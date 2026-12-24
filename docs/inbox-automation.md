@@ -59,7 +59,7 @@ To pause the local runner, use `launchctl bootout "gui/$(id -u)/local.workflow.$
 
 ## Triage transcripts from iPhone Shortcuts
 
-Have the Shortcut save each capture as a separate Markdown note in the synced vault. Configure one T3 webhook task for the capture folder. Use a separate thread from your chat, fresh sessions and queued runs. Copy [the triage prompt](../templates/transcript-triage.md), substitute the local note and folder paths, and prepend `Mode: dry run. Report routing and make no vault writes.` Coalesce deliveries for two minutes by `{{body.event}}`.
+Have the Shortcut save each capture as a separate Markdown note in the synced vault. Configure one T3 webhook task for the capture folder. Use a separate thread from your chat, fresh sessions and queued runs. Copy [the triage prompt](../templates/transcript-triage.md), substitute the local note and folder paths, and prepend `Mode: dry run. Report routing and make no vault writes.` Coalesce deliveries for 30 seconds by `{{body.event}}`.
 
 Use the LaunchAgent setup above with a distinct job key and private webhook file. Pass the vault-relative capture folder in place of the inbox path and insert `--transcripts` before it in `ProgramArguments`. Keep the runner copy, state file and logs separate from any existing inbox jobs. It polls every 30 seconds, ignores other extensions and waits for the same note version in two polls. It sends only `{"event":"transcript-triage"}`. Unfinished notes become eligible for another signal after ten minutes. Existing untriaged Markdown is included on the first run.
 
