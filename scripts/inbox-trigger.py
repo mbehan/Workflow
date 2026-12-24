@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Signal T3 when a settled Obsidian inbox gains a ready item."""
+"""Signal T3 when ready inbox items or transcripts settle in Obsidian."""
 
 import argparse
 import fcntl
@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 
 
@@ -62,18 +63,65 @@ def curl(url, *, headers=(), data=None):
     return body
 
 
-def read_inbox(path, port):
+def obsidian_reader(port):
     key = subprocess.check_output(
         ["/bin/launchctl", "getenv", "OBSIDIAN_API_KEY"], text=True
     ).strip()
     if not key:
         raise ValueError("Missing OBSIDIAN_API_KEY in the macOS launch environment")
-    url = f"https://127.0.0.1:{port}/vault/" + urllib.parse.quote(path)
-    return curl(url, headers=("Authorization: Bearer " + key, "Accept: text/markdown"))
+    def read(path, media_type):
+        url = f"https://127.0.0.1:{port}/vault/" + urllib.parse.quote(path)
+        return curl(url, headers=("Authorization: Bearer " + key, "Accept: " + media_type))
+    return read
 
 
-def signal_t3(url):
-    curl(url, headers=("Content-Type: application/json",), data='{"event":"inbox-ready"}')
+def signal_t3(url, event="inbox-ready"):
+    curl(url, headers=("Content-Type: application/json",),
+         data=json.dumps({"event": event}, separators=(",", ":")))
+
+
+def untriaged_transcripts(read, folder):
+    prefix = folder.rstrip("/") + "/"
+    files = json.loads(read(prefix, "application/json"))["files"]
+    pending = {}
+    for name in sorted(files):
+        if "/" in name or not name.lower().endswith(".md"):
+            continue
+        path = prefix + name
+        note = json.loads(read(path, "application/vnd.olrapi.note+json"))
+        tagged = any(tag.lstrip("#").lower() == "triaged" for tag in note["tags"])
+        tags = note["frontmatter"].get("tags") or []
+        if isinstance(tags, str):
+            tags = re.split(r"[,\s]+", tags)
+        if not tagged and not any(str(tag).lstrip("#").lower() == "triaged" for tag in tags):
+            if note["content"].strip():
+                pending[path] = note["version"]
+    return pending
+
+
+def save_state(state_file, state):
+    temporary = state_file.with_suffix(".tmp")
+    temporary.write_text(json.dumps(state) + "\n")
+    temporary.replace(state_file)
+
+
+def check_transcripts(read_pending, state_file, notify, now):
+    state_file.parent.mkdir(parents=True, exist_ok=True)
+    with state_file.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        state = json.loads(state_file.read_text()) if state_file.exists() else {}
+        current = read_pending()
+        previous = state.get("pending", {})
+        settled = {path: version for path, version in current.items()
+                   if previous.get(path) == version}
+        sent = {path: record for path, record in state.get("sent", {}).items()
+                if current.get(path) == record["version"]}
+        if any(path not in sent or now - sent[path]["at"] >= 600 for path in settled):
+            notify()
+            print("Sent transcript triage signal", flush=True)
+            sent.update({path: {"version": version, "at": now}
+                         for path, version in settled.items()})
+        save_state(state_file, {"pending": current, "sent": sent})
 
 
 def check(read_note, state_file, notify):
@@ -91,24 +139,29 @@ def check(read_note, state_file, notify):
                 print("Sent inbox-ready signal", flush=True)
             state["seen"] = current
         state["pending"] = current
-        temporary = state_file.with_suffix(".tmp")
-        temporary.write_text(json.dumps(state) + "\n")
-        temporary.replace(state_file)
+        save_state(state_file, state)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("inbox", help="vault-relative inbox path")
+    parser.add_argument("inbox", help="vault-relative inbox path or transcript folder")
+    parser.add_argument("--transcripts", action="store_true", help="check a folder for untriaged Markdown")
     parser.add_argument("--obsidian-port", default=27124, type=int)
     parser.add_argument("state", type=Path)
     parser.add_argument("webhook_file", type=Path)
     args = parser.parse_args()
     try:
-        check(lambda: read_inbox(args.inbox, args.obsidian_port), args.state,
-              lambda: signal_t3(args.webhook_file.read_text().strip()))
+        read = obsidian_reader(args.obsidian_port)
+        if args.transcripts:
+            check_transcripts(lambda: untriaged_transcripts(read, args.inbox), args.state,
+                              lambda: signal_t3(args.webhook_file.read_text().strip(), "transcript-triage"),
+                              time.time())
+        else:
+            check(lambda: read(args.inbox, "text/markdown"), args.state,
+                  lambda: signal_t3(args.webhook_file.read_text().strip()))
     except BlockingIOError:
         return 0
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         # Report only explicit diagnostic messages and exception types.
         public_prefixes = ("HTTPS request ", "Missing OBSIDIAN_API_KEY")
         print(str(error) if str(error).startswith(public_prefixes)

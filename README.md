@@ -47,6 +47,10 @@ I can add `#ready` from my iPhone. With the same Obsidian vault open on both dev
 
 With [PR feedback enabled](docs/inbox-automation.md#follow-up-on-github-feedback), I can ask a question or request a change directly on GitHub. T3 can wake the agent for feedback from another GitHub account. When I share the agent’s GitHub login, I ask the original T3 thread to read my comments and follow up on the same PR. I review and merge when ready. See [how to review or take over an agent branch](docs/workflow.md#review-or-take-over-an-agent-branch) and the [inbox automation runbook](docs/inbox-automation.md) for setup and pause instructions.
 
+## Capture a thought by voice
+
+An iPhone Shortcut can save a Siri transcription as a Markdown note in Obsidian. Once it syncs to the Mac, a T3 agent can sort project features and bugs into their inboxes and file early ideas in an ideas note. It links back to the original and marks it `#triaged` after filing. [Set up transcript triage](docs/inbox-automation.md#triage-transcripts-from-iphone-shortcuts).
+
 ## Run locally
 
 ```sh

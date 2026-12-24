@@ -57,6 +57,16 @@ Check the job with `launchctl print "gui/$(id -u)/local.workflow.${project_key}.
 
 To pause the local runner, use `launchctl bootout "gui/$(id -u)/local.workflow.${project_key}.inbox"`. Disable the T3 tasks separately. To keep the runner paused across logins, move its plist out of `~/Library/LaunchAgents`. Rotate the webhook URL in T3 if it is exposed.
 
+## Triage transcripts from iPhone Shortcuts
+
+Have the Shortcut save each capture as a separate Markdown note in the synced vault. Configure one T3 webhook task for the capture folder. Use a separate thread from your chat, fresh sessions and queued runs. Copy [the triage prompt](../templates/transcript-triage.md), substitute the local note and folder paths, and prepend `Mode: dry run. Report routing and make no vault writes.` Coalesce deliveries for two minutes by `{{body.event}}`.
+
+Use the LaunchAgent setup above with a distinct job key and private webhook file. Pass the vault-relative capture folder in place of the inbox path and insert `--transcripts` before it in `ProgramArguments`. Keep the runner copy, state file and logs separate from any existing inbox jobs. It polls every 30 seconds, ignores other extensions and waits for the same note version in two polls. It sends only `{"event":"transcript-triage"}`. Unfinished notes become eligible for another signal after ten minutes. Existing untriaged Markdown is included on the first run.
+
+Check one dry-run transcript in T3 and verify that no notes changed. To enable writes, change the prompt prefix to `Mode: live. File ideas and mark the original only after verifying the result.` Let the watcher retry the untriaged batch, or ask the triage thread to apply the live prompt once. Create a new capture on iOS to check automatic pickup after iCloud syncs. Verify that ideas land in the right notes, the original keeps its body and gets the `#triaged` tag, and a second run skips it. Project inbox entries stay untagged so the triage does not initiate implementation. Use the tag to find processed originals for manual cleanup.
+
+Disable the T3 task and unload the separate LaunchAgent to pause triage. The agents and already-filed ideas keep their normal project inbox workflow.
+
 ## Enable unattended pickup
 
 Start with read-only triage. After you've verified an iPhone edit through the full path and reviewed the triage results, opt in by editing the task prompts in T3. Keep the existing schedules. Store the real inbox path, remote and integration branch in the project’s T3 configuration.

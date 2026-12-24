@@ -71,3 +71,43 @@ class InboxTriggerTests(unittest.TestCase):
             for _ in range(2):
                 trigger.check(note.read_text, state, send)
             send.assert_called_once()
+
+
+    def test_transcripts_skip_legacy_empty_and_tagged_notes(self):
+        def read(path, media_type):
+            if media_type == "application/json":
+                return '{"files":["new.md","old.txt","folder/","tagged.md","empty.md"]}'
+            if path.endswith("old.txt") or path.endswith("folder/"):
+                self.fail("Non-Markdown entry was read")
+            return trigger.json.dumps({
+                "content": "" if path.endswith("empty.md") else "An idea",
+                "frontmatter": {"tags": ["triaged"]} if path.endswith("tagged.md") else {},
+                "tags": [],
+                "version": "v1",
+            })
+
+        self.assertEqual(trigger.untriaged_transcripts(read, "Captures"), {"Captures/new.md": "v1"})
+
+    def test_transcripts_settle_retry_until_tagged_and_rearm_on_new_note(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state = Path(directory) / "transcripts.json"
+            send = Mock()
+            pending = {"first.md": "v1"}
+
+            trigger.check_transcripts(lambda: pending, state, send, 0)
+            send.assert_not_called()
+            pending["first.md"] = "v2"
+            trigger.check_transcripts(lambda: pending, state, send, 30)
+            send.assert_not_called()
+            trigger.check_transcripts(lambda: pending, state, send, 60)
+            trigger.check_transcripts(lambda: pending, state, send, 630)
+            send.assert_called_once()
+            trigger.check_transcripts(lambda: pending, state, send, 660)
+            self.assertEqual(send.call_count, 2)
+            pending.clear()
+            trigger.check_transcripts(lambda: pending, state, send, 690)
+            pending["next.md"] = "v1"
+            trigger.check_transcripts(lambda: pending, state, send, 720)
+            self.assertEqual(send.call_count, 2)
+            trigger.check_transcripts(lambda: pending, state, send, 750)
+            self.assertEqual(send.call_count, 3)
