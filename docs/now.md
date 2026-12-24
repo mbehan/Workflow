@@ -16,4 +16,4 @@ The [pilot runbook](inbox-automation.md) covers scheduled triage and change-trig
 
 ## Maintaining this repository
 
-Use the checks in [the agent guide](../AGENTS.md). Compare template changes against one real project in preview. Inspect the complete diff for personal data before pushing a review branch. The owner reviews and integrates it. Adopters choose which updates to copy. If a change fails, revert the affected commit through review and check any projects that already adopted it. There is no packaged release or deployment yet.
+Use the checks in [the agent guide](../AGENTS.md). Compare template changes against one real project in preview. Inspect the complete diff for personal data before pushing. Use `main` for routine interactive changes to Workflow. Before starting a large, risky or highly experimental change, ask the owner whether to use a feature branch. Independent inbox pickup keeps its branch and review steps. Adopters choose which updates to copy. If a change fails, revert the affected commit and check any projects that already adopted it. There is no packaged release or deployment yet.

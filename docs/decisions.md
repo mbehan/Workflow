@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-24 · Use main for routine Workflow changes
+
+Routine interactive iteration in this repository goes directly on `main`. Ask the owner whether to create a feature branch before starting a large, risky or highly experimental change. Independent inbox tasks and work in adopting projects still follow their branch and review process.
+
 ## 2026-12-22 · Adopt a separate branch for every pickup
 
 An agent can act on a clear, low-risk task without a planning round. The owner still needs a review point before the main line changes. Use a fresh branch per task and leave merging to the owner. Prioritise a manual `#ready` mark, while allowing sufficiently clear unmarked items. Revisit the claiming mechanism if concurrent sessions collide.
