@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-26 · Let a living spec own project decisions
+
+Keep the decision log by default, including in Workflow. Projects that already document choices and rationale in a living spec can use `--skip-decisions` to avoid maintaining two histories. The owner chooses this explicitly because the presence of a spec alone says little about what it records.
+
 ## 2026-12-24 · Use main for routine Workflow changes
 
 Routine interactive iteration in this repository goes directly on `main`. Ask the owner whether to create a feature branch before starting a large, risky or highly experimental change. Independent inbox tasks and work in adopting projects still follow their branch and review process.

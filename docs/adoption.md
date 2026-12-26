@@ -32,6 +32,8 @@ git -C "../My App" switch -c task/project-guide
 git -C "../My App" status --short
 ```
 
+By default the starter creates a decision log. If a living spec already records decisions and their rationale, pass `--skip-decisions` on both preview and apply, including later runs. A new agent guide will refer to the living spec. Add its project-specific link during review. Existing guides and logs stay untouched.
+
 The starter creates missing Markdown files only. It never writes to the vault or changes Git history. It refuses to apply on a detached HEAD, main, master or the locally recorded origin default. Pass `--base develop` to protect another integration branch. It cannot detect who else is editing.
 
 | Starter | Fill in from the actual project |

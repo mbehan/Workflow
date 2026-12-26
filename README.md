@@ -97,4 +97,6 @@ Start with [the adoption guide](docs/adoption.md). This command previews missing
 ./workflow seed "../My App" "My App"
 ```
 
+Add `--skip-decisions` to preview and apply when a living spec already records decisions.
+
 The [project starter](templates/project/AGENTS.md) travels with the code. The optional [spec starter](templates/spec.md) is for larger changes. Existing projects keep their own instructions, release process and design references.

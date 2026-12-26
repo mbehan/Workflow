@@ -1,6 +1,6 @@
 # {{project}} agent guide
 
-Read [current work](docs/now.md), inspect Git status and follow the relevant [development and release steps](docs/development.md). Check [decisions](docs/decisions.md) and the current spec before changing agreed behaviour.
+Read [current work](docs/now.md), inspect Git status and follow the relevant [development and release steps](docs/development.md). Check {{decisions}} before changing agreed behaviour.
 
 ## Product and architecture
 

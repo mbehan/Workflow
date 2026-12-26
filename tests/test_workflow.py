@@ -34,9 +34,33 @@ class ProjectStarterTests(unittest.TestCase):
         self.seed("--apply")
         guide = (self.root / "AGENTS.md").read_text()
         self.assertIn("Inboxes/Example site.md", guide)
-        self.assertNotIn("{{project}}", guide)
+        self.assertIn("[decisions](docs/decisions.md)", guide)
+        self.assertNotIn("{{", guide)
         for doc in ("decisions", "development", "now"):
             self.assertTrue((self.root / "docs" / (doc + ".md")).is_file())
+
+    def test_skip_decisions_preview_and_apply(self):
+        preview = self.seed("--skip-decisions").stdout
+        self.assertNotIn("docs/decisions.md", preview)
+        self.assertIn("would create AGENTS.md", preview)
+        self.seed("--skip-decisions", "--apply")
+        self.assertFalse((self.root / "docs/decisions.md").exists())
+        guide = (self.root / "AGENTS.md").read_text()
+        self.assertIn("living spec", guide)
+        self.assertNotIn("docs/decisions.md", guide)
+        self.assertNotIn("{{", guide)
+        for doc in ("development", "now"):
+            self.assertTrue((self.root / "docs" / (doc + ".md")).is_file())
+
+    def test_skip_decisions_preserves_existing_log_and_guide(self):
+        self.seed("--apply")
+        log = self.root / "docs/decisions.md"
+        log.write_text("Existing decisions")
+        guide = self.root / "AGENTS.md"
+        original = guide.read_text()
+        self.seed("--skip-decisions", "--apply")
+        self.assertEqual(log.read_text(), "Existing decisions")
+        self.assertEqual(guide.read_text(), original)
 
     def test_existing_guides_and_repeated_runs(self):
         existing = self.root / "AGENTS.md"

@@ -59,7 +59,7 @@ def doctor():
     return int(any(not ok for _, ok in checks))
 
 
-def seed(root, project, apply, base):
+def seed(root, project, apply, base, skip_decisions=False):
     if project.casefold() == "general" or not re.fullmatch(r"[\w-]+(?:[ .-][\w-]+)*", project):
         raise ValueError("Use the project's inbox name without a path, e.g. My App.")
     root = root.resolve(strict=True)
@@ -71,9 +71,13 @@ def seed(root, project, apply, base):
                          cwd=root).removeprefix("origin/")
         if not branch or branch in {"main", "master", default, base}:
             raise ValueError("Switch to a separate review branch before applying.")
+    decisions = ("the living spec for decisions and their rationale" if skip_decisions
+                 else "[decisions](docs/decisions.md) and the current spec")
     files = []
     for source in sorted(TEMPLATE.rglob("*.md")):
         relative = source.relative_to(TEMPLATE)
+        if skip_decisions and relative == Path("docs/decisions.md"):
+            continue
         dest = root / relative
         if any((root / part).is_symlink() for part in relative.parents):
             raise ValueError(f"Refusing to write through a symlink for {relative}")
@@ -88,7 +92,8 @@ def seed(root, project, apply, base):
         if apply:
             dest.parent.mkdir(parents=True, exist_ok=True)
             with dest.open("x", encoding="utf-8") as handle:
-                handle.write(source.read_text(encoding="utf-8").replace("{{project}}", project))
+                text = source.read_text(encoding="utf-8").replace("{{project}}", project)
+                handle.write(text.replace("{{decisions}}", decisions))
     if not apply:
         print("Preview only. Add --apply to create missing files.")
     return 0
@@ -102,12 +107,14 @@ def main():
     starter.add_argument("root", type=Path)
     starter.add_argument("project", help="inbox name without .md, e.g. 'My App'")
     starter.add_argument("--base", help="additional mainline branch to protect, e.g. develop")
+    starter.add_argument("--skip-decisions", action="store_true",
+                         help="use a living spec instead of creating docs/decisions.md")
     starter.add_argument("--apply", action="store_true", help="create missing files")
     args = parser.parse_args()
     if args.command == "doctor":
         return doctor()
     try:
-        return seed(args.root, args.project, args.apply, args.base)
+        return seed(args.root, args.project, args.apply, args.base, args.skip_decisions)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
 
