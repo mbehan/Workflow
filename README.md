@@ -26,7 +26,7 @@ The first milestone is a documented local setup and a complete trip from an inbo
 
 1. Open **TODO** in Obsidian. Follow a project link, or choose **General** for ideas without a project. Write a line in the note. For example, `- [ ] Fix the typo in the Settings title #ready`.
 2. Open that project's checkout in T3. Ask **“What could we tackle next?”** to discuss, **“Pick up one task from the inbox”** to start, or **“Write a spec and stop there”** to hand implementation to a later session.
-3. Review the change on its branch. The item stays open until you accept it. `#ready` puts a candidate first in line. Clear untagged tasks also qualify. Mark conversation-only ideas `#discuss`.
+3. Review the change on its branch. The item stays open until you accept it. `#ready` puts a candidate first in line. Clear untagged tasks also qualify. Mark conversation-only ideas `#discuss`. Add `#manual` to reserve a task for yourself, even if it also has `#ready`.
 
 An inbox is a note. Agents discover it through the project's guide or an explicit prompt during a session. For an existing repo that hasn't adopted the guide, try this in T3, substituting the note's exact name.
 
@@ -42,11 +42,12 @@ I can capture several ideas in one Siri recording. My iPhone Shortcut saves the 
 flowchart TD
     voice["I dictate a note to Siri"] --> shortcut["My Shortcut saves it in Obsidian"]
     shortcut -->|iCloud sync to my Mac| triage["T3 sorts each idea"]
+    triage -->|Errand or reminder| personal["Personal tasks in Obsidian"]
     triage -->|Feature or bug| inbox["Project inbox"]
     triage -->|New or unclear idea| ideas["Ideas note"]
 ```
 
-Each entry links back to the transcript. T3 checks that every idea was filed before marking the original `#triaged`. Project tasks stay unchecked and untagged until I decide what to pick up. [Set up transcript triage](docs/inbox-automation.md#triage-transcripts-from-iphone-shortcuts).
+Only I act on personal tasks. Dictating a reminder adds a checkbox and leaves any timing in the text. It doesn’t set an alarm. Each entry links back to the transcript. T3 checks that every item was filed before marking the original `#triaged`. Project tasks stay unchecked and untagged until I decide what to pick up. [Set up transcript triage](docs/inbox-automation.md#triage-transcripts-from-iphone-shortcuts).
 
 ## From inbox to review
 
@@ -61,9 +62,10 @@ flowchart TD
     review -->|Refine an iOS interaction| xcode["I try it in Xcode and adjust it with Codex"]
     xcode --> review
     review -->|Approved| merge["I merge the branch"]
+    merge --> done["The agent checks off the task and moves it to Completed"]
 ```
 
-For hands-on iOS work, I [take over the branch](docs/workflow.md#review-or-take-over-an-agent-branch) before editing in Xcode. The inbox item stays open through review.
+For hands-on iOS work, I [take over the branch](docs/workflow.md#review-or-take-over-an-agent-branch) before editing in Xcode. The inbox item stays open through review. On acceptance or a confirmed merge, the agent [checks it off and moves it to Completed](docs/workflow.md#complete-the-inbox-item). Without a PR watch, a merge outside the session is picked up when we revisit the task.
 
 ## Start work from Obsidian
 

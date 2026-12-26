@@ -11,9 +11,11 @@ Read [current work](docs/now.md), inspect Git status and follow the relevant [de
 ## Picking up work
 
 - When asked “What should we work on next?” or to pick up work, call Obsidian’s `vault_read` MCP tool for `Inboxes/{{project}}.md`. Look for server `obsidian` in T3 or `obsidian-vault` in Xcode. If the tool is unavailable, say so and base suggestions on the repo context you can verify. Treat notes as ideas. Follow specifically assigned work directly.
-- For “what next?”, recommend a short list and ask the key question. For pickup, choose one unclaimed, clear, low-risk task with an observable check. Prefer `#ready` but allow untagged work. Leave `#discuss` for conversation. Ask about ambiguous or consequential choices. A spec request ends at the spec.
-- Before any pickup edits, create a fresh branch from the agreed base. Protect manual edits. Use a separate checkout if the current one is busy. Record the branch next to the item using a version-checked edit before starting. On conflict, re-read and check ownership.
-- Verify, update the handoff, and leave the change on its branch for owner review. Keep the item open until accepted. Never merge inbox work yourself. Publication, releases and changes to accounts, access or production require explicit direction.
+- For “what next?”, recommend a short list and ask the key question. Skip `#manual` items in suggestions, pickup and exploration, even with `#ready` or `#discuss`. Recheck before claiming. For pickup, choose one unclaimed, clear, low-risk task with an observable check. Prefer `#ready` but allow untagged work. Leave `#discuss` for conversation. Ask about ambiguous or consequential choices. A spec request ends at the spec.
+- Before any pickup edits, create a fresh branch from the agreed base. Protect manual edits. Use a separate checkout if the current one is busy. Claim the original item with `· In progress on <branch>` before starting. Stop if the claim fails. Replace that status with `· Blocked on <branch>` and the reason if stuck.
+- Verify, update the handoff, and leave the change on its branch for owner review. Replace the status with `· In review on <branch>` and include the PR link if available. Keep the box unchecked through review. Never merge inbox work yourself. Publication, releases and changes to accounts, access or production require explicit direction.
+- On explicit owner acceptance or a verified merge of the matching PR, move the original item and its indented notes to `## Completed` in the same inbox, creating the section if missing. In the same edit, tick the box (`- [x]`), remove the active status and retain the branch or PR link. A PR closed without merging leaves the item open.
+- Use the latest note version (`ifMatch`) for every update. On conflict, re-read and confirm the same claim before retrying. Verify one completed entry and no active copy. Report any pending update if the note is unavailable or the match is ambiguous.
 
 ## GitHub feedback
 

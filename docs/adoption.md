@@ -15,6 +15,9 @@ A project note can start with just this Markdown.
 
 - [ ] Check the empty list in dark mode #ready
 - [ ] Explore a shorter first launch #discuss
+- [ ] Gather examples for the redesign #manual
+
+## Completed
 ```
 
 ## Bring in the useful pieces

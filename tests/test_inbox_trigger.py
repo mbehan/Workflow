@@ -33,6 +33,13 @@ class InboxTriggerTests(unittest.TestCase):
         )
         self.assertEqual(trigger.ready_items(note), trigger.ready_items("- [ ] Candidate #ready"))
 
+    def test_manual_overrides_ready_until_removed(self):
+        item = "- [ ] Prepare examples #ready"
+        for suffix in (" #manual", " #manual #discuss"):
+            self.assertEqual(trigger.ready_items(item + suffix), [])
+        for suffix in ("", " `#manual`", " #manuals"):
+            self.assertEqual(len(trigger.ready_items(item + suffix)), 1)
+
     def test_baseline_settle_dedupe_and_retry(self):
         with tempfile.TemporaryDirectory() as directory:
             note = Path(directory) / "inbox.md"
@@ -60,14 +67,22 @@ class InboxTriggerTests(unittest.TestCase):
             note.write_text("- [ ] Implement the example #ready\n")
             trigger.check(note.read_text, state, send)
 
-            with note.open("w") as file:
-                file.write("- [ ] Implement the example #ready · Blocked on `task/example`\n")
+            for status in ("In progress", "Blocked", "In review"):
+                note.write_text(f"- [ ] Implement the example #ready · {status} on `task/example`\n")
+                for _ in range(2):
+                    trigger.check(note.read_text, state, send)
+
+            completed = (
+                "## Completed\n### December\n"
+                "- [x] Implement the example #ready · `task/example`\n"
+                "  - [ ] Old subtask #ready\n"
+            )
+            note.write_text(completed)
             for _ in range(2):
                 trigger.check(note.read_text, state, send)
             send.assert_not_called()
 
-            with note.open("a") as file:
-                file.write("- [ ] Fix an independent issue #ready\n")
+            note.write_text(completed + "## Ideas\n- [ ] Fix an independent issue #ready\n")
             for _ in range(2):
                 trigger.check(note.read_text, state, send)
             send.assert_called_once()

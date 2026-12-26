@@ -15,24 +15,29 @@ import urllib.parse
 
 def ready_items(note):
     items = set()
-    eligible_section = True
+    excluded_level = None
     in_code = False
     for line in note.splitlines():
         if line.strip().startswith(("```", "~~~")):
             in_code = not in_code
         if in_code:
             continue
-        heading = re.match(r"^#{1,6}\s+(.+)", line)
+        heading = re.match(r"^(#{1,6})\s+(.+)", line)
         if heading:
-            eligible_section = heading[1].strip().lower() not in {
+            level = len(heading[1])
+            if excluded_level is not None and level > excluded_level:
+                continue
+            excluded_level = None
+            if heading[2].strip().lower() in {
                 "in progress", "in review", "for review", "blocked", "completed"
-            }
+            }:
+                excluded_level = level
         item = re.match(r"^\s*[-*+]\s+\[ \]\s+(.+)", line)
-        if not eligible_section or not item:
+        if excluded_level is not None or not item:
             continue
         body = item[1].strip()
         tags = set(re.findall(r"(?<![\w/])#([\w/-]+)", re.sub(r"`[^`]*`", "", body)))
-        if "ready" in tags and "discuss" not in tags and not re.search(
+        if "ready" in tags and tags.isdisjoint({"discuss", "manual"}) and not re.search(
             r"\b(?:in progress on|in review on|blocked on)\b|·\s*\*{0,2}blocked\b",
             body, re.IGNORECASE
         ):
