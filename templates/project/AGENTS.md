@@ -2,6 +2,8 @@
 
 Read [current work](docs/now.md), inspect Git status and follow the relevant [development and release steps](docs/development.md). Check {{decisions}} before changing agreed behaviour.
 
+For hands-on development, follow the current prompt and this project’s own guidance. Use the inbox steps for requested or scheduled inbox work. During hands-on work, use those steps or leave a handoff when asked.
+
 ## Product and architecture
 
 - Name the user, the outcome that matters most and the current priority.
@@ -24,4 +26,4 @@ When enabled, check existing feedback after handoff and watch the explicit PR in
 
 ## Handoff
 
-For rapid iteration, make one visible change and verify it before the next. For a spec handoff, record outcome, limits, acceptance checks and unresolved choices. Update affected guidance when behaviour changes. Preserve rationale for major choices and superseded decisions. Keep private notes and credentials out of Git.
+For a spec handoff, record outcome, limits, acceptance checks and unresolved choices. Update affected guidance when behaviour changes. Preserve rationale for major choices and superseded decisions. Keep private notes and credentials out of Git.

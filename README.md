@@ -100,4 +100,4 @@ You’ll see which Markdown files it would create and which it would leave alone
 
 ## How far have I got?
 
-[Rollout and outstanding checks](docs/now.md) · [Decisions along the way](docs/decisions.md) · [Checks for this repo](AGENTS.md)
+[Documentation index](docs/README.md) · [Rollout and outstanding checks](docs/now.md) · [Decisions along the way](docs/decisions.md) · [Checks for this repo](AGENTS.md)
