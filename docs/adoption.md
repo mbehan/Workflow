@@ -1,32 +1,38 @@
-# Adopt the workflow in one project
+# Set up Workflow
 
-## Set the boundary
+You need Git with a commit identity and Python 3.9 or later. [Download or clone Workflow](https://github.com/mbehan/Workflow) and open a terminal in its top-level folder. Keep the two projects side by side. All the commands below run from the Workflow folder.
 
-Choose one repository for the project and decide public or private before creating it in the intended GitHub account. If it already exists, confirm the origin and base branch. For a new repository, establish the initial mainline commit first. Keep separate products in separate checkouts even if they share an Obsidian overview.
+## Start a new project
 
-In Obsidian, create a note under `Inboxes/` if missing. Use a short, unique name such as `My App` and link it from `TODO.md` with `[[Inboxes/My App]]`. Use the same name when running the starter. For a fresh vault, also create `Inboxes/General.md` and link it from the index. The general inbox can stay free-form.
+Pick an unused folder name. This creates a local Git repo with a first commit so you have something to compare the starter against. If you’re starting with an Xcode project that already has a Git repo, skip to the existing project instructions.
 
-A project note can start with just this Markdown.
-
-```md
-# My App inbox
-
-## Ideas
-
-- [ ] Check the empty list in dark mode #ready
-- [ ] Explore a shorter first launch #discuss
-- [ ] Gather examples for the redesign #manual
-
-## Completed
+```sh
+mkdir "../My App" &&
+git -C "../My App" init -b main &&
+git -C "../My App" commit --allow-empty -m "Start My App"
 ```
+
+[Preview the starter](#bring-in-the-useful-pieces). You can decide where to host the project later.
+
+## Use an existing project
+
+Replace `../My App` with the path to the checkout and `My App` with the name you want for its inbox. Check the branch and any work in progress.
+
+```sh
+git -C "../My App" status --short --branch
+```
+
+Start from your usual integration branch. If someone’s working in this checkout, use a separate clean checkout or come back later. Keep your existing build, design and release instructions.
 
 ## Bring in the useful pieces
 
-Run from the Workflow checkout, changing the example path and name. The target must be a Git root. Confirm it is clean, on the intended base and idle before switching branches.
+Check the preview first. If you’re happy with the list, create a review branch and apply it.
 
 ```sh
 ./workflow seed "../My App" "My App"
-git -C "../My App" status --short --branch
+```
+
+```sh
 git -C "../My App" switch -c task/project-guide
 ./workflow seed "../My App" "My App" --apply
 git -C "../My App" status --short
@@ -47,4 +53,45 @@ If a file says `keep`, compare it with the starter. Fold only missing guidance i
 
 ## Prove the handoff
 
-Ask a fresh T3 session to name the project's highest priority, the next action, how to verify it and which inbox it would read. Check the answer against the repo. Review the branch before adopting. Later changes to Workflow are opt-in. Repeat the preview and compare the affected templates whenever a project needs an update.
+Fill in the current priority, a way to check it and what to try next. Open the **target project** in a fresh agent session and ask it this.
+
+> Read the agent guide and handoff. What are we working on, how would you check it and which note would you read if I asked for ideas? Don’t open the note or change anything.
+
+If the answer’s wrong, you’ve found a gap in the guide. Review the files, including untracked ones, then commit and merge the parts you want using your usual process. Future starter changes are opt-in. Repeat the preview and compare any files marked `keep` by hand.
+
+## Try one task
+
+You can give the agent a specific task now. To have it pick from a note, [connect Obsidian](setup.md#obsidian) and create `Inboxes/My App.md` in your vault. The name must match the one you gave the starter. I link mine from a `TODO.md` index alongside `Inboxes/General.md` for ideas that haven’t found a home.
+
+A project note can start with just this Markdown.
+
+```md
+# My App inbox
+
+## Ideas
+
+- [ ] Check the empty list in dark mode
+- [ ] Explore a shorter first launch #discuss
+- [ ] Gather examples for the redesign #manual
+
+## Completed
+```
+
+1. Replace the first line under Ideas with something small you can check. Leave it untagged while you’re setting up.
+2. Ask **“What could we tackle next? Read the inbox and suggest one change. Don’t edit anything.”** Check that the agent found the right note and skipped your manual work.
+3. Agree the base branch and ask **“Pick up that change on a fresh branch and leave it for review.”** Check the branch, the result and the unchecked item in the note. [Review the change](workflow.md#review-or-take-over-an-agent-branch) and tell the agent when you accept it.
+
+If you use another notes app, replace the Obsidian instructions in the project guide. You can paste one idea into the session and tick it off yourself. Leave automatic pickup off until you have a way to read and claim the same item safely.
+
+## Repeat for each project
+
+I’m using the same workflow across my side projects. The starter only creates Markdown. I keep a private checklist for each repo as I connect the moving parts.
+
+- [ ] Check the project’s priority, base branch, build command and handoff from a fresh session in each editor I use.
+- [ ] Check the inbox name against the agent guide and voice routing index. Use one [transcript watcher](inbox-automation.md#triage-transcripts-from-iphone-shortcuts) per capture folder.
+- [ ] Set up a [project webhook](inbox-automation.md#from-iphone-edit-to-mac-trigger). Check a fresh ready item wakes only that project. Confirm an untagged edit doesn’t wake it.
+- [ ] Set up [overnight exploration](inbox-automation.md#overnight-exploration). Check an untagged idea can produce a branch or a question, a discussion stays unclaimed and manual work stays untouched.
+- [ ] Verify a PR runs the expected checks. For a review build, record where to find it and confirm it matches the PR commit. Check who gets it before enabling unattended pushes.
+- [ ] Verify acceptance or a confirmed merge moves the item to Completed once. Enable [PR feedback](inbox-automation.md#follow-up-on-github-feedback) for automatic follow-up.
+
+When the workflow changes, compare existing guides, saved T3 prompts and installed runner copies. Updating this checkout alone leaves those copies unchanged.

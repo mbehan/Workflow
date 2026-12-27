@@ -9,7 +9,7 @@
 | “Spec this out first.” | Explore the user journey and constraints. Write a reviewable spec, identify open questions and stop before implementation. |
 | “Let's adjust this screen in Xcode.” | Agree the surface being edited, make one visible change, preview it and get feedback. |
 
-A specific request takes precedence over browsing the backlog. For “what next?” and pickup requests, start with the project inbox using Obsidian’s `vault_read` MCP tool. The server is `obsidian` in T3 and `obsidian-vault` in Xcode. Interactive sessions do not poll. The [automation pilot runbook](inbox-automation.md) covers separate read-only checks. If the tool is unavailable, say so. Use verified repo context for suggestions and continue explicitly assigned work from the repo.
+A specific request takes precedence over browsing the backlog. For “what next?” and pickup requests, start with the project inbox using Obsidian’s `vault_read` MCP tool. The server is `obsidian` in T3 and `obsidian-vault` in Xcode. Interactive sessions do not poll. For unattended work, [fresh edits](inbox-automation.md#enable-unattended-pickup) need an eligible `#ready` checkbox. [Overnight exploration](inbox-automation.md#overnight-exploration) can also investigate untagged ideas and leave questions for discussion. If the tool is unavailable, say so. Use verified repo context for suggestions and continue explicitly assigned work from the repo.
 
 ## Capture and choose
 
@@ -44,6 +44,23 @@ Use an unchecked box for the original item, converting a plain idea in place if 
 **Spec first.** Copy [the spec starter](../templates/spec.md) into the product repo under a descriptive name. Keep the spec on a review branch. Record acceptance checks and the reasons behind important decisions. A second agent should be able to work from a link and a base commit. Once approved, implement from the accepted spec on a fresh branch. If the spec is unmerged, agree the dependency and name the spec branch as the base. Flag any material deviation before continuing.
 
 **Sites and services.** Start with a reproducible local route or isolated test case. Check affected screen sizes and interactions, or the service contract and failure path. Keep production credentials and live data out of examples. Use the project's release guide for deployments.
+
+## Try an iOS change in TestFlight
+
+Sometimes I want to live with a change for a few days. A preview won’t tell me if I can read a recipe on a phone propped up against the kettle.
+
+I’ve used a pull request to get a build onto TestFlight. I marked an idea `#ready` in Obsidian, T3 picked it up and the agent opened a pull request. That triggered an Xcode Cloud workflow which distributed the build to an internal group.
+
+The starter doesn’t configure Xcode Cloud. Check the app’s triggers and audience before enabling unattended pickup. If opening a pull request distributes a build, get approval for that distribution before the agent opens one. Otherwise, leave the change on its branch for review.
+
+### Distribute a build manually
+
+Here’s the manual route for an internal test. It assumes the app is already set up for signing and distribution in App Store Connect. Keep the app’s actual steps in its [release guide](../templates/project/docs/development.md).
+
+1. Agree the commit, internal group and what to try. Check the group’s automatic distribution setting **before uploading**. If you want to decide who gets a build after upload, check all groups and use manual distribution.
+2. Run the project’s checks. Confirm the scheme, bundle ID, signing team, version and a fresh build number. Get explicit approval for the upload and its audience. A request to review a pull request stops at review.
+3. In Xcode, archive the agreed revision and [upload the build](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/). Wait for processing. In App Store Connect, open TestFlight, check the version and build number and [add the build to the internal group](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/) if distributing manually. Include what to test.
+4. Install it from TestFlight on a device. Record the commit, build number, result and any follow-up in the project. If it’s broken, pause distribution and follow the app’s recovery steps. App Store submission is a separate decision.
 
 ## Review on GitHub
 
@@ -89,4 +106,4 @@ Use the latest note version (`ifMatch`) for every update. On conflict, re-read a
 
 ### Share lessons
 
-When something helps on a real project, add a short note to the Workflow inbox describing the problem, what worked and where it might fail. Trial one change, define how to recognise improvement and how to undo it. Record the outcome and rationale here. Update shared templates only when the change generalises. Adopt it in each relevant project by reviewing its own diff.
+When something helps on a real project, add a short note to the Workflow inbox describing the problem, what worked and where it might fail. Try one change, define how to recognise improvement and how to undo it. Record the outcome and rationale here. Update shared templates only when the change generalises. Adopt it in each relevant project by reviewing its own diff.

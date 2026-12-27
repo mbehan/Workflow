@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-27 · Use Workflow across my side projects
+
+The inbox, handoff, ready-item pickup and overnight exploration are my defaults for every project. Configure them separately so each project keeps its own build, permissions and review process. Keep a single voice inbox for the vault. Readers can adopt the parts they want.
+
+## 2026-12-27 · Share the experiment
+
+I’m optimising for the time I get to spend on my side projects. Keep the quick back and forth enjoyable, let me start work from a note when I’m away and give me something I can review when I get back. A project should be able to use the starter without taking on my whole Mac setup. Keep distribution instructions with each project and make the iOS parts optional.
+
 ## 2026-12-26 · Let a living spec own project decisions
 
 Keep the decision log by default, including in Workflow. Projects that already document choices and rationale in a living spec can use `--skip-decisions` to avoid maintaining two histories. The owner chooses this explicitly because the presence of a spec alone says little about what it records.

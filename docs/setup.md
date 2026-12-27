@@ -2,16 +2,18 @@
 
 Use this list on a new Mac or when a T3 session loses a tool. The current baseline is a local Mac running T3 Code, with Codex as the first provider. The iPhone controls work on that Mac. No cloud worker or scheduled job is required.
 
+For the [Markdown starter](adoption.md), Git and Python are enough. For my interactive setup, add T3 and Codex. Connect Obsidian for inbox work and Xcode for Apple projects. Skip checks for tools you’ve deliberately left out. `./workflow doctor` checks my whole setup, so it can return a non-zero status on a perfectly usable smaller one.
+
 ## Get a working checkout
 
-1. Install Git, Python 3.9+ and full Xcode. Launch Xcode to finish installing components. Install T3 Code, Codex CLI and Obsidian. The checker looks for apps in `/Applications`.
+1. Install Git, Python 3.9+ and, for Apple projects, full Xcode. Launch Xcode to finish installing components. Install T3 Code, Codex CLI and Obsidian. The checker looks for apps in `/Applications`.
 2. Configure a Git author name and email appropriate for GitHub. Register this Mac's SSH public key on the intended account. Run `ssh -T git@github.com` and check the username in the greeting. GitHub may exit with status 1 even on a successful greeting.
-3. Clone your Workflow repository and sign in to Codex. Replace the example clone URL with your own.
+3. Clone Workflow if you haven’t already. Use your own fork’s URL if you have one. Sign in to Codex.
 
 ```sh
 mkdir -p ~/dev/active
 cd ~/dev/active
-git clone git@github.com:YOUR-ACCOUNT/Workflow.git
+git clone git@github.com:mbehan/Workflow.git
 cd Workflow
 codex login
 codex login status
@@ -43,6 +45,10 @@ codex mcp add obsidian --url https://127.0.0.1:27124/mcp/ --bearer-token-env-var
 
 Use the plugin's actual URL if different. Keep the service local. Treat the key as vault access. The project filter in our guide is a working convention, not a permission boundary.
 
+### Working in VS Code
+
+Open the same checkout in VS Code. In the agent session you use there, ask for the current branch and a read of the project inbox using `vault_read`. Check both against T3. If the editor uses a separate agent configuration, connect the same Obsidian server there or leave inbox work to T3. The Markdown handoff works either way. The local checker doesn’t verify editor sessions.
+
 ### Obsidian inside Xcode
 
 Xcode’s built-in Codex agent uses a separate configuration. See [Connect Xcode’s Codex agent to Obsidian](xcode-obsidian.md) for the plug-in recipe and a live verification prompt.
@@ -63,4 +69,4 @@ If Obsidian fails, check the active vault, plugin, certificate and token availab
 
 ## When away from home
 
-The target for a later trial is one private connection from the phone to T3 on the Mac, with Xcode and Obsidian staying on the Mac. Evaluate Tailscale alongside the remote options supported by the installed T3 version. Before changing networking, check device access, how to revoke a lost phone, and whether the Mac needs to stay awake. Test the same read-only handoff over cellular, then test revocation and return to LAN access. Record the result before adopting a permanent setup.
+I use [iCloud sync and the inbox trigger](inbox-automation.md#from-iphone-edit-to-mac-trigger) away from home. Direct phone access to T3 outside the home network is a separate, optional step. Evaluate Tailscale alongside the remote options supported by the installed T3 version. Before changing networking, check device access, how to revoke a lost phone, and whether the Mac needs to stay awake. Test the same read-only handoff over cellular, then test revocation and return to LAN access. Record the result before adopting a permanent setup.

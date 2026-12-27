@@ -1,102 +1,103 @@
 # Workflow
 
-A working notebook and toolkit for building personal software with agents. Start with one Mac, make the process easy to repeat, and keep the useful parts portable across projects and providers.
+This project is where I experiment with how I use coding agents on my personal development projects.
 
-## How I use each tool
+The work I enjoy most in these projects is hands-on interactive and iterative development but I also want to support asynchronous workflows that allow me to take advantage of idle computation / available tokens, and to let me get things done while I'm away from my Mac.
 
-| Tool | When I reach for it |
-| --- | --- |
-| **T3** | I plan work, review the backlog with Codex and give agents tasks they can tackle independently. I use it to manage several projects on my Mac and check in from my iPhone. |
-| **Xcode** | When I'm refining an iOS interaction, I work alongside Codex in the IDE. I can try a change in a preview, tweak the code myself and debug it on a device. |
-| **Obsidian** | I capture rough ideas and track progress. Each project has an inbox, and General is for new projects or ideas that span several of them. |
-| **Git and GitHub** | I keep specs, decisions and handoffs beside the code so the next agent can pick up the work. I review changes on their own branches before merging. |
+The key use cases for this project are that for any dev project I may be working on
+* I can have a thought while out for a walk and have a PR and a build ready to review by the time I get back
+* I can leave a tricky task or a half-baked idea for the computer to crunch on overnight while I sleep
+* Any ideas I have that aren't fleshed out enough to start work on are recorded and available to agents for us to discuss and elaborate on
 
-When I switch from T3 to Xcode or back, I ask the outgoing agent to update the project's handoff with what changed, what it checked and what to try next. I open the same branch and ask the next agent to read the handoff and inspect the diff. That way, it can continue without the previous chat.
+## Per-project inboxes
 
-## Project principles
+I already work on my ideas mostly as plain text notes (currently in [Obsidian](https://obsidian.md/)) and I’m not interested in creating separate issue or story artifacts so the workflow interacts with my notes directly. I keep one "inbox" note per project.
 
-- Keep one GitHub repository per project. Choose visibility separately for each. Workflow starts private.
-- Let an agent start clear, low-risk work on a separate branch. Keep the decision to bring it into the main line with the project owner.
-- Learn from real apps and websites. Try changes in one project before making them defaults.
-- Share reusable procedures here. Keep each project’s setup and results with that project or in local configuration.
+Here’s what an inbox for a recipe app might look like.
 
-The first milestone is a documented local setup and a complete trip from an inbox idea to a reviewable change. Later experiments include access away from the local network, a fresh Mac setup and other agent providers.
+```md
+- [ ] Keep the ingredients in view while I scroll through the steps
+- [ ] Could I use this with flour all over my hands? #discuss
+- [ ] Fix “teaspon” in the unit picker and check the label #ready
+- [ ] Photograph the brown bread #manual
+```
 
-## Start here
+Larger ideas may link to a separate spec note and design mockups.
 
-1. Open **TODO** in Obsidian. Follow a project link, or choose **General** for ideas without a project. Write a line in the note. For example, `- [ ] Fix the typo in the Settings title #ready`.
-2. Open that project's checkout in T3. Ask **“What could we tackle next?”** to discuss, **“Pick up one task from the inbox”** to start, or **“Write a spec and stop there”** to hand implementation to a later session.
-3. Review the change on its branch. The item stays open until you accept it. `#ready` puts a candidate first in line. Clear untagged tasks also qualify. Mark conversation-only ideas `#discuss`. Add `#manual` to reserve a task for yourself, even if it also has `#ready`.
+## While I’m asleep
 
-An inbox is a note. Agents discover it through the project's guide or an explicit prompt during a session. For an existing repo that hasn't adopted the guide, try this in T3, substituting the note's exact name.
-
-> Read only Inboxes/My App.md in Obsidian. Compare open items with this project's priorities and current work. Suggest one low-risk task and one question. Don't edit anything yet.
-
-For actual pickup before adoption, point the agent to [the working agreement](docs/workflow.md) in this checkout and ask it to follow the claim, branch and review steps.
-
-## Capture a thought by voice
-
-I can capture several ideas in one Siri recording. My iPhone Shortcut saves the transcript as a new Markdown note in Obsidian.
+I schedule [T3 Code](https://github.com/pingdotgg/t3code) to look through the notes overnight. For overnight runs we're more permissive in allowing it to pick up items that aren't marked as ready. This has been useful for ideas that I haven't fleshed out, before I get to it there's already an approach I can review, or maybe the agent will have figured out something about it that makes it unworkable before I've had to spend a bunch of time on it.
 
 ```mermaid
 flowchart TD
-    voice["I dictate a note to Siri"] --> shortcut["My Shortcut saves it in Obsidian"]
+    night(["Overnight, T3 reads my inbox"]) --> idea["Pick one idea to explore"]
+    idea --> check{"Clear and safe to try?"}
+    check -->|Yes| work["Try it on a branch and run checks"]
+    check -->|Needs my input| ask["Look into it and suggest a way forward"]
+    work --> note["Leave a link or question in For review"]
+    ask --> note
+    note --> morning(["Over breakfast, I decide what to try"])
+    classDef mine fill:#dbeafe,stroke:#2563eb,color:#172554
+    class morning mine
+```
+
+## When I'm not at my Mac
+
+Edits I make in Obsidian sync to my Mac over iCloud and a [local script nudges T3](docs/inbox-automation.md#from-iphone-edit-to-mac-trigger). The Mac needs to be awake with Obsidian open.
+
+T3 can pick up an eligible item and open a PR once the checks pass. The project’s own build setup takes it from there. For example, for iOS projects [Xcode Cloud will send me a TestFlight build](docs/workflow.md#try-an-ios-change-in-testflight).
+
+I can indicate status to the agent using tags.
+
+| Tag        | When the note syncs | Overnight                                           |
+| ---------- | ------------------- | --------------------------------------------------- |
+| `#ready`   | Can start work      | Can start work if it’s still free                   |
+| No tag     | Leave it alone      | May try an experiment or ask a question             |
+| `#discuss` | Leave it alone      | Look into it and leave a question or recommendation |
+| `#manual`  | Leave it to me      | Still me. Somebody has to bake the bread.           |
+
+I can [take over the branch](docs/workflow.md#review-or-take-over-an-agent-branch) once the agent stops editing. The checkbox stays open through review. Once I accept the work or the agent confirms the merge, the agent [moves the item to Completed](docs/workflow.md#complete-the-inbox-item). Without a PR watch, we catch up next time we look at the task.
+
+Currently I only access my Mac from T3 over my home network, so using iCloud sync for Obsidian gives me a way to start work while I'm away from home. If I'm on my phone at home I can work directly with the T3 app without having to go via an inbox.
+
+## Initiate work via Siri
+
+I use a shortcut on iOS that I can trigger via Siri. It transcribes my words and creates a new note in a specific "transcribed thoughts" directory where it will be picked up and sorted into the appropriate project and tagged.
+
+```mermaid
+flowchart TD
+    voice(["I dictate a note to Siri"]) --> shortcut["My Shortcut saves it in Obsidian"]
     shortcut -->|iCloud sync to my Mac| triage["T3 sorts each idea"]
     triage -->|Errand or reminder| personal["Personal tasks in Obsidian"]
     triage -->|Feature or bug| inbox["Project inbox"]
     triage -->|New or unclear idea| ideas["Ideas note"]
+    classDef mine fill:#dbeafe,stroke:#2563eb,color:#172554
+    class voice mine
 ```
 
-Only I act on personal tasks. Dictating a reminder adds a checkbox and leaves any timing in the text. It doesn’t set an alarm. Each entry links back to the transcript. T3 checks that every item was filed before marking the original `#triaged`. Project tasks stay unchecked and untagged until I decide what to pick up. [Set up transcript triage](docs/inbox-automation.md#triage-transcripts-from-iphone-shortcuts).
+Each entry links back to the transcript. T3 checks that every item was filed before marking the original `#triaged`. [Set up transcript triage](docs/inbox-automation.md#triage-transcripts-from-iphone-shortcuts).
 
-## From inbox to review
+## When I’m at the Mac
 
-```mermaid
-flowchart TD
-    ask["I ask T3 to pick up a task"] --> claim["The agent claims one eligible item on a fresh branch"]
-    ready["I add #ready in Obsidian"] -->|With automation enabled| claim
-    claim --> work["The agent makes and checks the change"]
-    work -->|Interactive pickup| review["I review the change"]
-    work -->|Automated pickup| pr["The agent opens a PR"]
-    pr --> review
-    review -->|Refine an iOS interaction| xcode["I try it in Xcode and adjust it with Codex"]
-    xcode --> review
-    review -->|Approved| merge["I merge the branch"]
-    merge --> done["The agent checks off the task and moves it to Completed"]
-```
+Depending on what I'm working on I may work directly in my IDE (Xcode for iOS projects, VSCode otherwise) or I may stay in T3. All my project inboxes and notes are available via MCP so I can ask what to work on next when I'm not sure where to start.
 
-For hands-on iOS work, I [take over the branch](docs/workflow.md#review-or-take-over-an-agent-branch) before editing in Xcode. The inbox item stays open through review. On acceptance or a confirmed merge, the agent [checks it off and moves it to Completed](docs/workflow.md#complete-the-inbox-item). Without a PR watch, a merge outside the session is picked up when we revisit the task.
+When I switch tools, I ask the agent to leave a [short handoff](templates/project/docs/now.md) beside the code. The next session can read it and the diff.
 
-## Start work from Obsidian
+## Set it up on a project
 
-Once I've enabled automation for a project, its inbox can start work in T3 in two ways. I configure the tasks per project in **T3 → Settings → Scheduled tasks**.
-
-| Mode | What starts it | What the agent does |
-| --- | --- | --- |
-| **Triggered pickup** | I add `#ready` to an unchecked inbox item. | Claims one ready item, works on a fresh branch and opens a PR for me when it can verify the change. |
-| **Scheduled exploration** | T3 starts a run at a time I choose, such as overnight. | Can try an untagged idea on its own branch or leave a question in the inbox's **For review** section. I can pick up the result interactively later. |
-
-I can add `#ready` from my iPhone. With the same Obsidian vault open on both devices, iCloud syncs the edit to the Mac. A background job checks the Mac's inbox through Obsidian's local API and sends T3 a webhook once the edit settles. T3 reads the item from the vault. The Mac needs to be awake with Obsidian open.
-
-With [PR feedback enabled](docs/inbox-automation.md#follow-up-on-github-feedback), I can ask a question or request a change directly on GitHub. T3 can wake the agent for feedback from another GitHub account. When I share the agent’s GitHub login, I ask the original T3 thread to read my comments and follow up on the same PR. I review and merge when ready. See [how to review or take over an agent branch](docs/workflow.md#review-or-take-over-an-agent-branch) and the [inbox automation runbook](docs/inbox-automation.md) for setup and pause instructions.
-
-## Run locally
-
-```sh
-./workflow doctor
-python3 -m unittest discover -s tests -v
-```
-
-See [Mac setup and live checks](docs/setup.md) for GitHub, T3, Codex, Obsidian, Xcode and phone access. See [current work](docs/now.md) for the latest verification and [decisions](docs/decisions.md) for the reasoning.
-
-## Adopt in another project
-
-Start with [the adoption guide](docs/adoption.md). This command previews missing Markdown files without changing anything.
+This project contains documentation / runbooks and helper scripts to implement the workflow. You’ll need Git and Python 3.9 or later for the starter. From this checkout, preview what it would add to a neighbouring Git repo.
 
 ```sh
 ./workflow seed "../My App" "My App"
 ```
 
-Add `--skip-decisions` to preview and apply when a living spec already records decisions.
+You’ll see which Markdown files it would create and which it would leave alone. You can also [copy the bits you like](templates/project) by hand.
 
-The [project starter](templates/project/AGENTS.md) travels with the code. The optional [spec starter](templates/spec.md) is for larger changes. Existing projects keep their own instructions, release process and design references.
+- **[Start a project](docs/adoption.md#start-a-new-project)** or **[add the workflow to an existing one](docs/adoption.md#use-an-existing-project)**. Try a handoff before connecting anything.
+- **[Set up my Mac tools](docs/setup.md)** and [try the first inbox task](docs/adoption.md#try-one-task). Use another notes app if you like. My inbox integration assumes Obsidian.
+- **[Work through a change](docs/workflow.md)**, from a quick edit to a written spec or an [internal TestFlight build](docs/workflow.md#try-an-ios-change-in-testflight).
+- **[Start with a read-only check](docs/inbox-automation.md)** before enabling [phone pickup](docs/inbox-automation.md#from-iphone-edit-to-mac-trigger), [scheduled exploration](docs/inbox-automation.md#overnight-exploration) or [GitHub feedback](docs/inbox-automation.md#follow-up-on-github-feedback).
+
+## How far have I got?
+
+[Rollout and outstanding checks](docs/now.md) · [Decisions along the way](docs/decisions.md) · [Checks for this repo](AGENTS.md)
