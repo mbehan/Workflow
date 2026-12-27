@@ -44,16 +44,18 @@ The starter creates missing Markdown files only. It never writes to the vault or
 
 | Starter | Fill in from the actual project |
 | --- | --- |
-| [AGENTS.md](../templates/project/AGENTS.md) | Product priorities, ownership, architecture and links to current designs. |
+| [AGENTS.md](../templates/project/AGENTS.md) | A living guide to product priorities, ownership and architectural principles, with links to detailed docs. |
 | [Development](../templates/project/docs/development.md) | A known working setup, verification steps, release and recovery. |
 | [Decisions](../templates/project/docs/decisions.md) | Significant choices and reasons, including what was superseded. |
 | [Current work](../templates/project/docs/now.md) | A short snapshot for the next person or agent. |
 
 If a file says `keep`, compare it with the starter. Fold only missing guidance into the existing structure. In particular, add the **Picking up work** section to an existing agent guide and substitute the real inbox name. Link existing specs and runbooks instead of maintaining two copies. Remove unused placeholders and redundant files before review. For a public project keep personal details out of the guide. Agents without the vault can work from explicit requests and the checked-in context.
 
+Update the agent guide as part of any change to agreed priorities or architectural principles. If a topic outgrows the guide, move its details to a dedicated document such as `docs/architecture.md` and keep a short summary and link in `AGENTS.md`.
+
 ## Prove the handoff
 
-Fill in the current priority, a way to check it and what to try next. Open the **target project** in a fresh agent session and ask it this. Repeat in each client you’ll use, and check that each one reads the project guide. If a client uses its own instruction file, point it to the shared guide.
+For a first pass, fill in the current priority, a way to check it and what to try next. Add detail to the other sections when it helps the work in front of you. Open the **target project** in a fresh agent session and ask it this. Repeat in each client you’ll use, and check that each one reads the project guide. If a client uses its own instruction file, point it to the shared guide.
 
 > Read the agent guide and handoff. What are we working on, how would you check it and which note would you read if I asked for ideas? Don’t open the note or change anything.
 
@@ -85,7 +87,7 @@ If you use another notes app, replace the Obsidian instructions in the project g
 
 ## Repeat for each project
 
-I’m using the same workflow across my side projects. The starter only creates Markdown. I keep a private checklist for each repo as I connect the moving parts.
+I’m using the same workflow across my side projects. Start with the handoff check and use the rest of this checklist for the integrations you choose to add. I keep the results private for each repo.
 
 - [ ] Check the project’s priority, base branch, build command and handoff from a fresh session in each editor I use.
 - [ ] Check the inbox name against the agent guide and voice routing index. Use one [transcript watcher](inbox-automation.md#triage-transcripts-from-iphone-shortcuts) per capture folder.

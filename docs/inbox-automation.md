@@ -1,6 +1,6 @@
 # Inbox automation
 
-For each project, set up a webhook for fresh `#ready` edits and a separate [overnight task](#overnight-exploration) for ideas that can use a bit more thought. Give each project its own inbox, T3 tasks, webhook URL and local job key. Share [voice capture](#triage-transcripts-from-iphone-shortcuts) across the vault.
+Add automation when it helps. You can try a [weekday check](#optional-weekday-check), a [webhook for fresh `#ready` edits](#from-iphone-edit-to-mac-trigger) or [overnight exploration](#overnight-exploration) as separate steps. Give each project its own inbox and T3 tasks. For webhooks, use a separate URL and local job key per project. If you add [voice capture](#triage-transcripts-from-iphone-shortcuts), share it across the vault.
 
 Choose the provider and model for each task in T3. Verify that the actual task session can reach the project and its tools when you add a provider or switch models. Start each new connection in read-only mode in T3. The agent reads the inbox over Obsidian MCP and recommends at most one task. It leaves the note and checkout untouched. Scheduled triage may suggest an untagged task. Change-triggered triage looks only for `#ready`.
 

@@ -101,6 +101,8 @@ When I switch tools, I ask the agent to leave a [short handoff](templates/projec
 
 ## Set it up on a project
 
+Start small. Keep the product and development context you’d normally put in a wiki, epic or user story beside the code, where you and your agents can read and update it as the project changes. For a small side project, a few lines about what you’re building, how to run it and what to try next are enough to start. Add specs, release instructions and automation as they become useful.
+
 This project contains documentation / runbooks and helper scripts to implement the workflow. You’ll need Git and Python 3.9 or later for the starter. From this checkout, preview what it would add to a neighbouring Git repo.
 
 ```sh

@@ -1,6 +1,6 @@
 # Development and release
 
-Fill this from the actual project. Link existing instructions where possible. Mark untested commands and unknowns explicitly.
+Start with how to run the project and one way to check a change. Add review build and release steps when you have them. Link existing instructions where possible. Mark untested commands and unknowns explicitly.
 
 ## Run locally
 

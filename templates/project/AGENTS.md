@@ -6,9 +6,13 @@ For hands-on development, follow the current prompt and this project’s own gui
 
 ## Product and architecture
 
+Keep this guide current as the project develops. When work changes agreed priorities, architectural principles or project boundaries, update the affected guidance as part of the same change.
+
 - Name the user, the outcome that matters most and the current priority.
 - Identify the source of truth for each major part, compatibility promises and boundaries between projects.
 - Link the current designs or specs and list any deliberately excluded work.
+
+When a topic needs more detail, create or extend a dedicated document and link it here. For example, a larger project can keep component boundaries and dependency rules in `docs/architecture.md`. Keep a short summary here and maintain the details in the linked document.
 
 ## Picking up work
 
