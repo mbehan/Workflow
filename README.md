@@ -42,7 +42,7 @@ Larger ideas may link to a separate spec note and design mockups.
 
 ## While I’m asleep
 
-I schedule [T3 Code](https://github.com/pingdotgg/t3code) to look through the notes overnight. For overnight runs we're more permissive in allowing it to pick up items that aren't marked as ready. This has been useful for ideas that I haven't fleshed out, before I get to it there's already an approach I can review, or maybe the agent will have figured out something about it that makes it unworkable before I've had to spend a bunch of time on it.
+I schedule [T3 Code](https://github.com/pingdotgg/t3code) to look through the notes overnight. For overnight runs we're more permissive in allowing it to pick up items that aren't marked as ready. This has been useful for ideas that I haven't fleshed out because by the time I get to it there's already a [straw man](https://en.wikipedia.org/wiki/Straw_man_proposal) implementation I can pick apart as a starting point, or the agent will have figured out something about it that makes it unworkable, or if I'm lucky it will be entirely complete exactly how I want it before I've had to spend any time on it.
 
 ```mermaid
 flowchart TD
