@@ -53,7 +53,7 @@ If a file says `keep`, compare it with the starter. Fold only missing guidance i
 
 ## Prove the handoff
 
-Fill in the current priority, a way to check it and what to try next. Open the **target project** in a fresh agent session and ask it this.
+Fill in the current priority, a way to check it and what to try next. Open the **target project** in a fresh agent session and ask it this. Repeat in each client you’ll use, and check that each one reads the project guide. If a client uses its own instruction file, point it to the shared guide.
 
 > Read the agent guide and handoff. What are we working on, how would you check it and which note would you read if I asked for ideas? Don’t open the note or change anything.
 

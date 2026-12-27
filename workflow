@@ -2,7 +2,6 @@
 """Check this Mac or start a project guide. No packages or network required."""
 
 import argparse
-import json
 import os
 from pathlib import Path
 import re
@@ -22,40 +21,24 @@ def output(*args, **kwargs):
         return ""
 
 
-def configured(name):
-    # A config can contain credentials. Never print the JSON or failed commands.
-    raw = output("codex", "mcp", "get", name, "--json")
-    if not raw:
-        return False
-    try:
-        config = json.loads(raw)
-    except ValueError:
-        return False
-    if not isinstance(config, dict) or not config.get("enabled"):
-        return False
-    if not isinstance(config.get("transport"), dict):
-        return False
-    token = config["transport"].get("bearer_token_env_var")
-    return not token or bool(os.environ.get(token))
-
-
-def doctor():
-    """Report the local baseline, leaving interactive connection tests to T3."""
+def doctor(t3, obsidian, xcode):
+    """Check local prerequisites for the tools selected by the developer."""
     checks = [
         ("Git", output("git", "--version")),
         ("Git commit identity", output("git", "var", "GIT_AUTHOR_IDENT")),
-        ("T3 Code", any(Path("/Applications").glob("T3 Code*.app"))),
-        ("Codex CLI", output("codex", "--version")),
-        ("Obsidian", Path("/Applications/Obsidian.app").exists()),
-        ("Obsidian MCP configured with required token variable", configured("obsidian")),
-        ("Xcode MCP configured", configured("xcode")),
-        ("Xcode bridge", output("xcrun", "--find", "mcpbridge",
-                                 env=dict(os.environ, DEVELOPER_DIR=str(DEVELOPER)))),
     ]
+    if t3:
+        checks.append(("T3 Code", any(Path("/Applications").glob("T3 Code*.app"))))
+    if obsidian:
+        checks.append(("Obsidian", Path("/Applications/Obsidian.app").exists()))
+    if xcode:
+        checks.append(("Xcode bridge", output("xcrun", "--find", "mcpbridge",
+                                              env=dict(os.environ, DEVELOPER_DIR=str(DEVELOPER)))))
     for label, ok in checks:
         print(f"{'ok' if ok else 'check':>5}  {label}")
-    print("System developer directory:", output("xcode-select", "-p") or "unset")
-    print("Check sign-in and live access separately. See docs/setup.md.")
+    if xcode:
+        print("System developer directory:", output("xcode-select", "-p") or "unset")
+    print("Verify sign-in and live tool access in each agent session. See docs/setup.md.")
     return int(any(not ok for _, ok in checks))
 
 
@@ -102,7 +85,10 @@ def seed(root, project, apply, base, skip_decisions=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("doctor", help="check the local Mac setup")
+    diagnostics = commands.add_parser("doctor", help="check Git and selected Mac tools")
+    diagnostics.add_argument("--t3", action="store_true", help="check for T3 Code")
+    diagnostics.add_argument("--obsidian", action="store_true", help="check for Obsidian")
+    diagnostics.add_argument("--xcode", action="store_true", help="check for the Xcode MCP bridge")
     starter = commands.add_parser("seed", help="preview Markdown starters for a Git checkout")
     starter.add_argument("root", type=Path)
     starter.add_argument("project", help="inbox name without .md, e.g. 'My App'")
@@ -112,7 +98,7 @@ def main():
     starter.add_argument("--apply", action="store_true", help="create missing files")
     args = parser.parse_args()
     if args.command == "doctor":
-        return doctor()
+        return doctor(args.t3, args.obsidian, args.xcode)
     try:
         return seed(args.root, args.project, args.apply, args.base, args.skip_decisions)
     except (ValueError, OSError) as exc:

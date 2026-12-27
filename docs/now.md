@@ -16,6 +16,8 @@ I’m rolling Workflow out across all my side projects before publishing. Use th
 
 The [runbook](inbox-automation.md) covers voice capture, pickup, exploration and PR feedback. The local trigger skips `#manual` items even alongside `#ready`. The starter and prompts describe moving accepted work to Completed. Existing projects and saved prompts need separate updates.
 
+The starter, trigger script and default diagnostics run independently of the model provider. Live integrations were verified on the setup above. When rolling out another provider, verify its session’s tool access and a handoff from the existing setup.
+
 Two end-to-end checks to confirm during rollout. Dictate a mixed capture and verify a personal reminder and a project task each land once. After a watched PR merges, verify the original task appears once under Completed with its box checked. Keep project-specific results in the private Workflow inbox.
 
 ## Maintaining this repository

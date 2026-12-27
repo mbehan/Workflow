@@ -9,6 +9,8 @@ The key use cases for this project are that for any dev project I may be working
 * I can leave a tricky task or a half-baked idea for the computer to crunch on overnight while I sleep
 * Any ideas I have that aren't fleshed out enough to start work on are recorded and available to agents for us to discuss and elaborate on
 
+I use Codex today. The same inbox, prompts and Markdown handoffs work across agents. I can plan with one, implement with another and switch again for review. Each session needs the tools for its job. A hands-on change can start from the project files. Inbox automation also needs vault access and a runner that can use the project’s Git and review tools.
+
 ## Per-project inboxes
 
 I already work on my ideas mostly as plain text notes (currently in [Obsidian](https://obsidian.md/)) and I’m not interested in creating separate issue or story artifacts so the workflow interacts with my notes directly. I keep one "inbox" note per project.

@@ -2,7 +2,7 @@
 
 For each project, set up a webhook for fresh `#ready` edits and a separate [overnight task](#overnight-exploration) for ideas that can use a bit more thought. Give each project its own inbox, T3 tasks, webhook URL and local job key. Share [voice capture](#triage-transcripts-from-iphone-shortcuts) across the vault.
 
-Start each new connection in read-only mode in T3. The agent reads the inbox over Obsidian MCP and recommends at most one task. It leaves the note and checkout untouched. Scheduled triage may suggest an untagged task. Change-triggered triage looks only for `#ready`.
+Choose the provider and model for each task in T3. Verify that the actual task session can reach the project and its tools when you add a provider or switch models. Start each new connection in read-only mode in T3. The agent reads the inbox over Obsidian MCP and recommends at most one task. It leaves the note and checkout untouched. Scheduled triage may suggest an untagged task. Change-triggered triage looks only for `#ready`.
 
 > Read the configured project inbox through Obsidian MCP. For a webhook consider only unchecked `#ready` items. For scheduled triage also consider untagged ideas. Skip `#manual`, `#discuss`, claimed, blocked, completed and in-review items. Recommend at most one task, how to check it and any unresolved decision. Report missing access. Don’t write to the vault or change any files.
 

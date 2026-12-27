@@ -6,14 +6,14 @@ When I’m working directly with an agent, the current prompt and the project’
 
 ## Choose the session
 
-| Ask in T3 | Agent response |
+| Ask the agent | Agent response |
 | --- | --- |
 | “What could we tackle next?” | Check the project's inbox, current work and priorities. Recommend up to three options with the expected benefit and the decision that would unlock each. Stop for discussion. |
 | “Pick up one task.” | Find one suitable candidate, claim it, implement and verify on its own branch. Leave it for review. |
 | “Spec this out first.” | Explore the user journey and constraints. Write a reviewable spec, identify open questions and stop before implementation. |
 | “Let's adjust this screen in Xcode.” | Follow the prompt and the project’s own guidance. |
 
-A specific request takes precedence over browsing the backlog. For “what next?” and pickup requests, start with the project inbox using Obsidian’s `vault_read` MCP tool. The server is `obsidian` in T3 and `obsidian-vault` in Xcode. Interactive sessions do not poll. For unattended work, [fresh edits](inbox-automation.md#enable-unattended-pickup) need an eligible `#ready` checkbox. [Overnight exploration](inbox-automation.md#overnight-exploration) can also investigate untagged ideas and leave questions for discussion. If the tool is unavailable, say so. Use verified repo context for suggestions and continue explicitly assigned work from the repo.
+A specific request takes precedence over browsing the backlog. For “what next?” and pickup requests, start with the project inbox using Obsidian’s `vault_read` MCP tool. Use the Obsidian server configured for that session. In my setup it’s `obsidian` in T3 and `obsidian-vault` in Xcode. Interactive sessions do not poll. For unattended work, [fresh edits](inbox-automation.md#enable-unattended-pickup) need an eligible `#ready` checkbox. [Overnight exploration](inbox-automation.md#overnight-exploration) can also investigate untagged ideas and leave questions for discussion. If the tool is unavailable, say so. Use verified repo context for suggestions and continue explicitly assigned work from the repo.
 
 ## Capture and choose
 
@@ -43,7 +43,7 @@ Use an unchecked box for the original item, converting a plain idea in place if 
 
 ## Build at the right level of detail
 
-**Spec first.** Copy [the spec starter](../templates/spec.md) into the product repo under a descriptive name. Keep the spec on a review branch. Record acceptance checks and the reasons behind important decisions. A second agent should be able to work from a link and a base commit. Once approved, implement from the accepted spec on a fresh branch. If the spec is unmerged, agree the dependency and name the spec branch as the base. Flag any material deviation before continuing.
+**Spec first.** Copy [the spec starter](../templates/spec.md) into the product repo under a descriptive name. Keep the spec on a review branch. Record acceptance checks and the reasons behind important decisions. A second agent should be able to work from a link and a base commit, even in a different client or with a different provider. Once approved, implement from the accepted spec on a fresh branch. If the spec is unmerged, agree the dependency and name the spec branch as the base. Flag any material deviation before continuing.
 
 **Sites and services.** Start with a reproducible local route or isolated test case. Check affected screen sizes and interactions, or the service contract and failure path. Keep production credentials and live data out of examples. Use the project's release guide for deployments.
 
