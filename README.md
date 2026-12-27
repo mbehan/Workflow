@@ -9,17 +9,19 @@ The key use cases for this project are that for any dev project I may be working
 * I can leave a tricky task or a half-baked idea for the computer to crunch on overnight while I sleep
 * Any ideas I have that aren't fleshed out enough to start work on are recorded and available to agents for us to discuss and elaborate on
 
-# Tools
+## Tools
 
-My current setup uses the following tools, setup as described in this project
-
-* T3 code on Mac and iOS
-* Codex
-* GitHub for PRs / code review
-* Xcode / VS Code
-* Xcode Cloud / TestFlight for automated iOS builds & distribution
-* [Obsidian](https://obsidian.md/)
-* Shortcuts app on iOS - for add new notes via Siri
+| Tool | What I use it for |
+| --- | --- |
+| [T3 Code](https://github.com/pingdotgg/t3code) | Work with agents on my Mac and iPhone, and run unattended tasks on my Mac. |
+| [Codex](https://openai.com/codex/) | Plan, implement and review changes with a coding agent. |
+| [GitHub](https://docs.github.com/en/pull-requests) | Open pull requests and review code. |
+| [Xcode](https://developer.apple.com/xcode/) | Build, run and debug iOS apps. |
+| [VS Code](https://code.visualstudio.com/) | Edit and run my other projects. |
+| [Xcode Cloud](https://developer.apple.com/xcode-cloud/) | Build and test iOS changes automatically. |
+| [TestFlight](https://developer.apple.com/testflight/) | Get iOS review builds onto testers’ devices. |
+| [Obsidian](https://obsidian.md/) | Keep project inboxes and notes. |
+| [Shortcuts](https://support.apple.com/guide/shortcuts/welcome/ios) | Dictate a note with Siri and save it to Obsidian. |
 
 Each should be easy enough to swap out with an alternative. Different tool choices may make the setup easier if that's your preference, by making use of existing integrations.
 
@@ -50,7 +52,7 @@ flowchart TD
     check -->|Needs my input| ask["Look into it and suggest a way forward"]
     work --> note["Leave a link or question in For review"]
     ask --> note
-    note --> morning([I decide what to try"])
+    note --> morning(["I decide what to try"])
     classDef mine fill:#dbeafe,stroke:#2563eb,color:#172554
     class morning mine
 ```
