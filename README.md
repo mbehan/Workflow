@@ -9,11 +9,23 @@ The key use cases for this project are that for any dev project I may be working
 * I can leave a tricky task or a half-baked idea for the computer to crunch on overnight while I sleep
 * Any ideas I have that aren't fleshed out enough to start work on are recorded and available to agents for us to discuss and elaborate on
 
-I use Codex today. The same inbox, prompts and Markdown handoffs work across agents. I can plan with one, implement with another and switch again for review. Each session needs the tools for its job. A hands-on change can start from the project files. Inbox automation also needs vault access and a runner that can use the project’s Git and review tools.
+# Tools
+
+My current setup uses the following tools, setup as described in this project
+
+* T3 code on Mac and iOS
+* Codex
+* GitHub for PRs / code review
+* Xcode / VS Code
+* Xcode Cloud / TestFlight for automated iOS builds & distribution
+* [Obsidian](https://obsidian.md/)
+* Shortcuts app on iOS - for add new notes via Siri
+
+Each should be easy enough to swap out with an alternative. Different tool choices may make the setup easier if that's your preference, by making use of existing integrations.
 
 ## Per-project inboxes
 
-I already work on my ideas mostly as plain text notes (currently in [Obsidian](https://obsidian.md/)) and I’m not interested in creating separate issue or story artifacts so the workflow interacts with my notes directly. I keep one "inbox" note per project.
+I already work on my ideas mostly as plain text notes in Obsidian and I’m not interested in creating separate issue or story artifacts so the workflow interacts with my notes directly. I keep one "inbox" note per project.
 
 Here’s what an inbox for a recipe app might look like.
 
@@ -38,7 +50,7 @@ flowchart TD
     check -->|Needs my input| ask["Look into it and suggest a way forward"]
     work --> note["Leave a link or question in For review"]
     ask --> note
-    note --> morning(["Over breakfast, I decide what to try"])
+    note --> morning([I decide what to try"])
     classDef mine fill:#dbeafe,stroke:#2563eb,color:#172554
     class morning mine
 ```
@@ -54,9 +66,9 @@ I can indicate status to the agent using tags.
 | Tag        | When the note syncs | Overnight                                           |
 | ---------- | ------------------- | --------------------------------------------------- |
 | `#ready`   | Can start work      | Can start work if it’s still free                   |
-| No tag     | Leave it alone      | May try an experiment or ask a question             |
-| `#discuss` | Leave it alone      | Look into it and leave a question or recommendation |
-| `#manual`  | Leave it to me      | Still me. Somebody has to bake the bread.           |
+| No tag     | Ignore              | May try an experiment or ask a question             |
+| `#discuss` | Ignore              | Look into it and leave a question or recommendation |
+| `#manual`  | Ignore              | Ignore                                              |
 
 I can [take over the branch](docs/workflow.md#review-or-take-over-an-agent-branch) once the agent stops editing. The checkbox stays open through review. Once I accept the work or the agent confirms the merge, the agent [moves the item to Completed](docs/workflow.md#complete-the-inbox-item). Without a PR watch, we catch up next time we look at the task.
 
@@ -68,7 +80,7 @@ I use a shortcut on iOS that I can trigger via Siri. It transcribes my words and
 
 ```mermaid
 flowchart TD
-    voice(["I dictate a note to Siri"]) --> shortcut["My Shortcut saves it in Obsidian"]
+    voice(["Dictate a note to Siri"]) --> shortcut["Shortcut saves it in Obsidian"]
     shortcut -->|iCloud sync to my Mac| triage["T3 sorts each idea"]
     triage -->|Errand or reminder| personal["Personal tasks in Obsidian"]
     triage -->|Feature or bug| inbox["Project inbox"]
@@ -81,7 +93,7 @@ Each entry links back to the transcript. T3 checks that every item was filed bef
 
 ## When I’m at the Mac
 
-Depending on what I'm working on I may work directly in my IDE (Xcode for iOS projects, VSCode otherwise) or I may stay in T3. All my project inboxes and notes are available via MCP so I can ask what to work on next when I'm not sure where to start.
+Depending on what I'm working on I may work directly in my IDE (Xcode for iOS projects, VSCode otherwise) or I may stay in T3. All my project inboxes and notes are available via MCP so I can ask what to work on next when I'm not sure where to start, and it will look at all items besides those tagged `#manual`.
 
 When I switch tools, I ask the agent to leave a [short handoff](templates/project/docs/now.md) beside the code. The next session can read it and the diff.
 
