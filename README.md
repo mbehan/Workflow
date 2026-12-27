@@ -99,23 +99,21 @@ Depending on what I'm working on I may work directly in my IDE (Xcode for iOS pr
 
 When I switch tools, I ask the agent to leave a [short handoff](templates/project/docs/now.md) beside the code. The next session can read it and the diff.
 
-## Set it up on a project
+## Documentation
 
-Start small. Keep the product and development context you’d normally put in a wiki, epic or user story beside the code, where you and your agents can read and update it as the project changes. For a small side project, a few lines about what you’re building, how to run it and what to try next are enough to start. Add specs, release instructions and automation as they become useful.
+I keep the product and development context I would have traditionally maintained in a wiki or project management tool (or typically not at all for small side projects) alongside the code where the agents can read and update it as the project changes. These intentionally start small and agents are instructed to evolve them as the project does. A few lines about what I'm building, how to run it and what to try next are enough to start. I can add architectural principles, detailed specs, release instructions and more involved automation as they become useful.
 
-This project contains documentation / runbooks and helper scripts to implement the workflow. You’ll need Git and Python 3.9 or later for the starter. From this checkout, preview what it would add to a neighbouring Git repo.
+## Add this workflow to a project
+
+This repo contains the [documentation](docs/README.md) and helper scripts to implement the workflow. See what it would add to a project with
 
 ```sh
 ./workflow seed "../My App" "My App"
 ```
 
-You’ll see which Markdown files it would create and which it would leave alone. You can also [copy the bits you like](templates/project) by hand.
+You can also [copy any bits you like](templates/project) by hand or just point your agent at this repo and say go.
 
 - **[Start a project](docs/adoption.md#start-a-new-project)** or **[add the workflow to an existing one](docs/adoption.md#use-an-existing-project)**. Try a handoff before connecting anything.
 - **[Set up my Mac tools](docs/setup.md)** and [try the first inbox task](docs/adoption.md#try-one-task). Use another notes app if you like. My inbox integration assumes Obsidian.
 - **[Work through a change](docs/workflow.md)**, from a quick edit to a written spec or an [internal TestFlight build](docs/workflow.md#try-an-ios-change-in-testflight).
 - **[Start with a read-only check](docs/inbox-automation.md)** before enabling [phone pickup](docs/inbox-automation.md#from-iphone-edit-to-mac-trigger), [scheduled exploration](docs/inbox-automation.md#overnight-exploration) or [GitHub feedback](docs/inbox-automation.md#follow-up-on-github-feedback).
-
-## How far have I got?
-
-[Documentation index](docs/README.md) · [Rollout and outstanding checks](docs/now.md) · [Decisions along the way](docs/decisions.md) · [Checks for this repo](AGENTS.md)
