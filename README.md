@@ -19,7 +19,7 @@ The key use cases for this project are that for any dev project I may be working
 | [Xcode](https://developer.apple.com/xcode/) | Build, run and debug iOS apps. |
 | [VS Code](https://code.visualstudio.com/) | Edit and run my other projects. |
 | [Xcode Cloud](https://developer.apple.com/xcode-cloud/) | Build and test iOS changes automatically. |
-| [TestFlight](https://developer.apple.com/testflight/) | Get iOS review builds onto testers’ devices. |
+| [TestFlight](https://developer.apple.com/testflight/) | Get iOS review builds onto my phone when I'm not at my Mac. |
 | [Obsidian](https://obsidian.md/) | Keep project inboxes and notes. |
 | [Shortcuts](https://support.apple.com/guide/shortcuts/welcome/ios) | Dictate a note with Siri and save it to Obsidian. |
 
