@@ -12,6 +12,8 @@ Give the quickest check, full test command and any manual acceptance steps. For 
 
 By default, include screenshots in the PR description for UI changes when you can capture them. Show the affected screen or state, with before and after shots when helpful.
 
+If the PR tool cannot attach local images, use an authenticated GitHub CLI with `--attach` support and repository write access. Open or reuse the PR first, then run `gh pr edit "$pr_url" --attach './build/after.png#Updated screen'` with the verified PR URL. Use approved captures with fictional data, verify the images are in the description, and retry only missing attachments. If upload is unavailable, keep the captures local and report the gap. [GitHub CLI attachment guide](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli)
+
 ## Review builds
 
 Record what runs on a push or pull request, where to find the build or preview and how to match it to the commit. Note who gets access and which triggers are approved for unattended work. If there’s no build to distribute, describe how to try the branch locally.

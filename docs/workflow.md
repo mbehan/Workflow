@@ -90,6 +90,16 @@ Here’s the manual route for an internal test. It assumes the app is already se
 
 By default, include screenshots in the PR description when the change affects the UI and you can capture it. Use before and after shots when they help reviewers see the difference, or show the relevant states for a new screen.
 
+If the PR tool cannot attach local images, use an authenticated GitHub CLI with `--attach` support and write access to the repository. Open or reuse the PR with the usual tool, then attach the approved captures to its verified URL. Omitting `--body` appends the images to the existing description. [GitHub CLI attachment guide](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli)
+
+```sh
+gh pr edit 'https://github.com/OWNER/REPO/pull/42' \
+  --attach './build/before.png#Ingredients before scrolling' \
+  --attach './build/after.png#Ingredients stay visible after scrolling'
+```
+
+Use fictional data and check the captures before uploading. Read back the PR description to confirm the attachments are present. If an upload partially succeeds, retry only the missing files. If the CLI or upload is unavailable, keep the captures local and report the specific gap in the handoff.
+
 With [PR feedback enabled](inbox-automation.md#follow-up-on-github-feedback), leave a comment on the PR or a specific line. Post single comments directly or submit a pending review. If you share T3’s GitHub login, prompt the original thread to check the PR after posting. The agent answers questions, asks about ambiguous requests and verifies clear changes on the existing PR branch. The inbox item stays in review. The owner resolves conversations and decides when to merge.
 
 Before taking ownership, stop the PR watch in the original T3 thread and wait for any active edits to finish.

@@ -28,6 +28,8 @@ Read the project inbox before suggesting or picking up work. Skip `#manual` even
 3. Implement within the agreed scope. Review the diff, run relevant checks and record the results and any remaining manual verification. For a branch-only experiment, leave the result and its limits for review. Where the run calls for a PR, verify publication permissions and the effects of pushing or opening it, including any build distribution. Stop before an unapproved action. For an approved PR, use the project's PR tooling, reuse an existing PR for the branch and include screenshots for visible changes when available. Follow the release guide for tester notes. Leave merging, releasing and deployment to the owner.
 4. On completion of the work, replace the active status with `· In review on <branch>` and the PR link if available. If required work, checks or PR creation are blocked, use `· Blocked on <branch>` with a short reason and preserve the branch. Keep the box unchecked through review. Update the project's handoff with the next concrete review or resume step.
 
+If the PR tool cannot attach screenshots and the project permits GitHub CLI uploads, use `gh pr edit "$pr_url" --attach './build/after.png#Updated screen'` on the verified PR URL after opening or reusing it. Use approved captures with fictional data. Verify the attachments in the PR description and retry only missing files. If upload is unavailable, keep the captures local and report why.
+
 For every Obsidian write, use the latest note version with `ifMatch` and preserve unrelated edits. On conflict, re-read and confirm the same item, eligibility and claim as applicable before retrying. Stop on ambiguous matches or changed ownership.
 
 ## Complete the original item
