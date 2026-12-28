@@ -1,6 +1,6 @@
 # Workflow
 
-This project is where I experiment with how I use coding agents on my personal development projects.
+This is how I use coding agents on my side projects. I’ve put the [docs](docs/README.md), [templates](templates/project), [inbox skill](.agents/skills/inbox-workflow/SKILL.md) and helper scripts here in case you’d like to [try any of it yourself](#add-this-workflow-to-a-project).
 
 The work I enjoy most in these projects is hands-on interactive and iterative development but I also want to support asynchronous workflows that allow me to take advantage of idle computation / available tokens, and to let me get things done while I'm away from my Mac.
 
@@ -9,27 +9,11 @@ The key use cases for this project are that for any dev project I may be working
 * I can leave a tricky task or a half-baked idea for the computer to crunch on overnight while I sleep
 * Any ideas I have that aren't fleshed out enough to start work on are recorded and available to agents for us to discuss and elaborate on
 
-## Tools
+## How it works
 
-| Tool | What I use it for |
-| --- | --- |
-| [T3 Code](https://github.com/pingdotgg/t3code) | Work with agents on my Mac and iPhone, and run unattended tasks on my Mac. |
-| [Codex](https://openai.com/codex/) | Plan, implement and review changes with a coding agent. |
-| [GitHub](https://docs.github.com/en/pull-requests) | Open pull requests and review code. |
-| [Xcode](https://developer.apple.com/xcode/) | Build, run and debug iOS apps. |
-| [VS Code](https://code.visualstudio.com/) | Edit and run my other projects. |
-| [Xcode Cloud](https://developer.apple.com/xcode-cloud/) | Build and test iOS changes automatically. |
-| [TestFlight](https://developer.apple.com/testflight/) | Get iOS review builds onto my phone when I'm not at my Mac. |
-| [Obsidian](https://obsidian.md/) | Keep project inboxes and notes. |
-| [Shortcuts](https://support.apple.com/guide/shortcuts/welcome/ios) | Dictate a note with Siri and save it to Obsidian. |
+I already keep notes about each of my projects in Obsidian. I’ve no particular interest in reproducing them as issues or stories, so the agents work directly from my notes.
 
-Each should be easy enough to swap out with an alternative. Different tool choices may make the setup easier if that's your preference, by making use of existing integrations.
-
-## Per-project inboxes
-
-I already work on my ideas mostly as plain text notes in Obsidian and I’m not interested in creating separate issue or story artifacts so the workflow interacts with my notes directly. I keep one "inbox" note per project.
-
-Here’s what an inbox for a recipe app might look like.
+Each project has an inbox, which is just a checklist in a Markdown file. Here’s what one for the recipe app might look like:
 
 ```md
 - [ ] Keep the ingredients in view while I scroll through the steps
@@ -105,15 +89,24 @@ I keep the product and development context I would have traditionally maintained
 
 ## Add this workflow to a project
 
-This repo contains the [documentation](docs/README.md), skills and helper scripts to implement the workflow. See what it would add to a project with
-
 ```sh
 ./workflow seed "../My App" "My App"
 ```
 
-You can also [copy any bits you like](templates/project) by hand or just point your agent at this repo and say go.
+Follow the instructions for [a new project](docs/adoption.md#start-a-new-project) or [an existing one](docs/adoption.md#use-an-existing-project) to apply it, or [copy any bits you like](templates/project).
 
-- **[Start a project](docs/adoption.md#start-a-new-project)** or **[add the workflow to an existing one](docs/adoption.md#use-an-existing-project)**. Try a handoff before connecting anything.
-- **[Set up my Mac tools](docs/setup.md)** and [try the first inbox task](docs/adoption.md#try-one-task). Use another notes app if you like. My inbox integration assumes Obsidian.
-- **[Work through a change](docs/workflow.md)**, from a quick edit to a written spec or an [internal TestFlight build](docs/workflow.md#try-an-ios-change-in-testflight).
-- **[Start with a read-only check](docs/inbox-automation.md)** before enabling [phone pickup](docs/inbox-automation.md#from-iphone-edit-to-mac-trigger), [scheduled exploration](docs/inbox-automation.md#overnight-exploration) or [GitHub feedback](docs/inbox-automation.md#follow-up-on-github-feedback).
+## Tools
+
+My current selection is listed below, each should be easy enough to swap out with an alternative. Different tool choices could make the setup easier if that's your preference, by making use of their existing integrations.
+
+| Tool | What I use it for |
+| --- | --- |
+| [T3 Code](https://github.com/pingdotgg/t3code) | Work with agents on my Mac and iPhone, and run unattended tasks on my Mac. |
+| [Codex](https://openai.com/codex/) | Plan, implement and review changes with a coding agent. |
+| [GitHub](https://docs.github.com/en/pull-requests) | Open pull requests and review code. |
+| [Xcode](https://developer.apple.com/xcode/) | Build, run and debug iOS apps. |
+| [VS Code](https://code.visualstudio.com/) | Edit and run my other projects. |
+| [Xcode Cloud](https://developer.apple.com/xcode-cloud/) | Build and test iOS changes automatically. |
+| [TestFlight](https://developer.apple.com/testflight/) | Get iOS review builds onto my phone when I'm not at my Mac. |
+| [Obsidian](https://obsidian.md/) | Keep project inboxes and notes. |
+| [Shortcuts](https://support.apple.com/guide/shortcuts/welcome/ios) | Dictate a note with Siri and save it to Obsidian. |
