@@ -105,7 +105,7 @@ I keep the product and development context I would have traditionally maintained
 
 ## Add this workflow to a project
 
-This repo contains the [documentation](docs/README.md) and helper scripts to implement the workflow. See what it would add to a project with
+This repo contains the [documentation](docs/README.md), skills and helper scripts to implement the workflow. See what it would add to a project with
 
 ```sh
 ./workflow seed "../My App" "My App"
