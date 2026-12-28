@@ -85,6 +85,8 @@ A project note can start with just this Markdown.
 
 If you use another notes app, replace the Obsidian instructions in the project guide. You can paste one idea into the session and tick it off yourself. Leave automatic pickup off until you have a way to read and claim the same item safely.
 
+If you use Codex, you can [pilot the inbox skill](inbox-automation.md#pilot-the-inbox-skill) after this check. Copy it separately when you want to try it in a project.
+
 ## Repeat for each project
 
 I’m using the same workflow across my side projects. Start with the handoff check and use the rest of this checklist for the integrations you choose to add. I keep the results private for each repo.

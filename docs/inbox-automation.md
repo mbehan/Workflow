@@ -2,6 +2,8 @@
 
 Add automation when it helps. You can try a [weekday check](#optional-weekday-check), a [webhook for fresh `#ready` edits](#from-iphone-edit-to-mac-trigger) or [overnight exploration](#overnight-exploration) as separate steps. Give each project its own inbox and T3 tasks. For webhooks, use a separate URL and local job key per project. If you add [voice capture](#triage-transcripts-from-iphone-shortcuts), share it across the vault.
 
+For Codex sessions, you can [pilot the optional inbox skill](#pilot-the-inbox-skill). The full prompts below can also be used on their own.
+
 Choose the provider and model for each task in T3. Verify that the actual task session can reach the project and its tools when you add a provider or switch models. Start each new connection in read-only mode in T3. The agent reads the inbox over Obsidian MCP and recommends at most one task. It leaves the note and checkout untouched. Scheduled triage may suggest an untagged task. Change-triggered triage looks only for `#ready`.
 
 > Read the configured project inbox through Obsidian MCP. For a webhook consider only unchecked `#ready` items. For scheduled triage also consider untagged ideas. Skip `#manual`, `#discuss`, claimed, blocked, completed and in-review items. Recommend at most one task, how to check it and any unresolved decision. Report missing access. Don’t write to the vault or change any files.
@@ -130,3 +132,15 @@ In **T3 → Settings → Scheduled tasks**, append the following to each pickup 
 **Try it.** For an existing PR, give its original T3 thread the same instructions and the PR URL. Confirm the watch is active. Post a question on GitHub or publish a single inline comment. Submit any pending review. If using a shared login, tell the original thread to read and address the new GitHub feedback on that PR. When testing automatic wake with separate logins, check the T3 transcript for a wake caused by the comment itself. Checks and other PR events can also wake the thread. Verify that the agent replies once and pushes any changes to the same PR. A detached local review stays at the old commit until you fetch and switch to the new one.
 
 **Pause or take over.** Ask the watching thread to call `unwatch_pull_request` for the PR and confirm the agent is idle before taking its branch. Remove the prompt addition from each enabled task to stop watching future PRs. Existing watches need to be stopped separately.
+
+## Pilot the inbox skill
+
+Copy [the inbox skill](../.agents/skills/inbox-workflow/SKILL.md) to `.agents/skills/inbox-workflow/SKILL.md` in the project you want to try. Keep the inbox path, integration branch, checks and release permissions in the project's guide or private task configuration. Commit the skill to the base the scheduled worktree will start from. A disposable skill was invoked in Xcode and in a fresh scheduled T3 run. In the scheduled test, an uncommitted file in the main checkout was absent from the new worktree.
+
+Start with a separate one-time T3 task and a fresh session. Give it the project's configuration and use this prompt.
+
+> Use $inbox-workflow in suggest mode. Do a ready-only dry run and recommend at most one task. Report missing access. Make no changes.
+
+Check that the transcript shows the agent loading the skill, reading the intended note and leaving the note and checkout untouched. Try an inbox with an unchecked `#ready` item, a `#manual #ready` item and a `#discuss #ready` item. Only the first is eligible for pickup. Try the same prompt in a fresh Xcode Codex session if you use both clients.
+
+After the dry run passes, try one authorized ready-only pickup using `$inbox-workflow` and name the expected branch or PR handoff in the prompt. For an overnight pilot, ask for **overnight exploration** instead. Keep configured GitHub watches and feedback instructions with their T3 tasks. On a verified merge or explicit acceptance, invoke the skill in **complete** mode for the exact item and check that it appears once under Completed. Keep the full saved prompts available so you can switch back if either client misses a step.
