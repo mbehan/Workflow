@@ -55,16 +55,40 @@ I’ve used a pull request to get a build onto TestFlight. I marked an idea `#re
 
 The starter doesn’t configure Xcode Cloud. Check the app’s triggers and audience before enabling unattended pickup. If opening a pull request distributes a build, get approval for that distribution before the agent opens one. Otherwise, leave the change on its branch for review.
 
+Include notes with every TestFlight build. Reference the PR when testers can access it, or summarise the changes included in that build. Add what to try, such as “Open a long recipe and scroll through the steps. The ingredient list should stay visible.” For automated builds, document how the build gets its notes and verify they match the build testers receive.
+
+For Xcode Cloud, use the [optional PR notes starter](#add-notes-to-xcode-cloud-pr-builds) to generate the notes during the archive.
+
+### Add notes to Xcode Cloud PR builds
+
+Use this with an existing, approved internal TestFlight workflow that starts on **Pull Request Changes**. Xcode Cloud reads `TestFlight/WhatToTest.<LOCALE>.txt` beside the project or workspace. The starter writes the `en-US` file during the archive. [Apple’s TestFlight notes guide](https://developer.apple.com/documentation/xcode/including-notes-for-testers-with-a-beta-release-of-your-app)
+
+1. Copy [the starter script](../templates/xcode-cloud/write-testflight-notes.sh) into `ci_scripts` beside the project or workspace Xcode Cloud uses. If there is no post-build hook, name it `ci_post_xcodebuild.sh`. If one already exists, keep the starter as `write-testflight-notes.sh` and add `./write-testflight-notes.sh` to the existing hook. Make the copied file executable with `chmod +x` and commit it. [Apple’s custom build scripts guide](https://developer.apple.com/documentation/xcode/writing-custom-build-scripts)
+2. Set `WORKFLOW_TESTFLIGHT_NOTES=1` in the internal PR workflow’s environment. The script runs only for opted-in PR builds with a signed app archive. It replaces that locale’s notes for those builds, so review any existing notes setup for the same locale before enabling it. For another locale, change the output filename in the script.
+3. In the project’s release guide or PR prompt, tell agents to put a `TestFlight-Notes` trailer in the last PR commit before opening the PR. Include a plain-language change summary and what to try. Carry forward and update the trailer in the new tip commit after review edits. Keep the text suitable for everyone in the build’s tester groups. The script adds the PR URL from Xcode Cloud, or the PR number if the URL is unavailable. If the trailer is absent or the source commit is unavailable locally, the PR reference is the whole note. [Xcode Cloud environment variables](https://developer.apple.com/documentation/xcode/environment-variable-reference)
+
+Here is an example of a final commit message for a recipe app.
+
+```text
+Keep the ingredient list visible while reading a recipe
+
+TestFlight-Notes: The ingredients stay visible while you read. Open a long recipe and scroll through several steps.
+```
+
+On the next approved PR build, look for the script’s message in the archive log. Match the build number in TestFlight and confirm **What to Test** contains the expected PR reference and tester text. Use the manual route if the notes need correcting. Remove `WORKFLOW_TESTFLIGHT_NOTES` to turn off generation.
+
 ### Distribute a build manually
 
 Here’s the manual route for an internal test. It assumes the app is already set up for signing and distribution in App Store Connect. Keep the app’s actual steps in its [release guide](../templates/project/docs/development.md).
 
 1. Agree the commit, internal group and what to try. Check the group’s automatic distribution setting **before uploading**. If you want to decide who gets a build after upload, check all groups and use manual distribution.
 2. Run the project’s checks. Confirm the scheme, bundle ID, signing team, version and a fresh build number. Get explicit approval for the upload and its audience. A request to review a pull request stops at review.
-3. In Xcode, archive the agreed revision and [upload the build](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/). Wait for processing. In App Store Connect, open TestFlight, check the version and build number and [add the build to the internal group](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/) if distributing manually. Include what to test.
+3. In Xcode, archive the agreed revision and [upload the build](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/). Wait for processing. In App Store Connect, open TestFlight, check the version and build number, and add the build notes. If distributing manually, [add the build to the internal group](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/).
 4. Install it from TestFlight on a device. Record the commit, build number, result and any follow-up in the project. If it’s broken, pause distribution and follow the app’s recovery steps. App Store submission is a separate decision.
 
 ## Review on GitHub
+
+By default, include screenshots in the PR description when the change affects the UI and you can capture it. Use before and after shots when they help reviewers see the difference, or show the relevant states for a new screen.
 
 With [PR feedback enabled](inbox-automation.md#follow-up-on-github-feedback), leave a comment on the PR or a specific line. Post single comments directly or submit a pending review. If you share T3’s GitHub login, prompt the original thread to check the PR after posting. The agent answers questions, asks about ambiguous requests and verifies clear changes on the existing PR branch. The inbox item stays in review. The owner resolves conversations and decides when to merge.
 

@@ -94,6 +94,7 @@ I’m using the same workflow across my side projects. Start with the handoff ch
 - [ ] Set up a [project webhook](inbox-automation.md#from-iphone-edit-to-mac-trigger). Check a fresh ready item wakes only that project. Confirm an untagged edit doesn’t wake it.
 - [ ] Set up [overnight exploration](inbox-automation.md#overnight-exploration). Check an untagged idea can produce a branch or a question, a discussion stays unclaimed and manual work stays untouched.
 - [ ] Verify a PR runs the expected checks. For a review build, record where to find it and confirm it matches the PR commit. Check who gets it before enabling unattended pushes.
+- [ ] On a UI PR, check that the description shows the change in screenshots when available. If you distribute TestFlight builds, check that testers see build notes referencing the PR or describing the included changes.
 - [ ] Verify acceptance or a confirmed merge moves the item to Completed once. Enable [PR feedback](inbox-automation.md#follow-up-on-github-feedback) for automatic follow-up.
 
 When the workflow changes, compare existing guides, saved T3 prompts and installed runner copies. Updating this checkout alone leaves those copies unchanged.
