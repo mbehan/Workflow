@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-29 · Support Codex and Claude from one set of files
+
+I use both agents, so either should be able to start, continue or review work. Keep `AGENTS.md` as the only project guide because both read it. Keep the inbox skill in `.agents/skills` and symlink it from `.claude/skills` so there’s one copy to maintain. Tool connections live in each client’s own configuration and need setting up and checking separately.
+
 ## 2026-12-27 · Use Workflow across my side projects
 
 The inbox, handoff, ready-item pickup and overnight exploration are my defaults for every project. Configure them separately so each project keeps its own build, permissions and review process. Keep a single voice inbox for the vault. Readers can adopt the parts they want.

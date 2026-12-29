@@ -16,7 +16,7 @@ When a topic needs more detail, create or extend a dedicated document and link i
 
 ## Picking up work
 
-If the optional `$inbox-workflow` skill is installed, use it for the requested inbox mode.
+If the optional `inbox-workflow` skill is installed, use it for the requested inbox mode.
 
 - When asked “What should we work on next?” or to pick up work, call Obsidian’s `vault_read` MCP tool for `Inboxes/{{project}}.md`. Use the Obsidian MCP server configured for this session. Common names are `obsidian` and `obsidian-vault`. If the tool is unavailable, say so and base suggestions on the repo context you can verify. Treat notes as ideas. Follow specifically assigned work directly.
 - For “what next?”, recommend a short list and ask the key question. Skip `#manual` items in suggestions, pickup and exploration, even with `#ready` or `#discuss`. Recheck before claiming. For interactive pickup, choose one unclaimed, clear, low-risk task with an observable check. Prefer `#ready` but allow untagged work. Leave `#discuss` for conversation. Ask about ambiguous or consequential choices. A spec request ends at the spec.

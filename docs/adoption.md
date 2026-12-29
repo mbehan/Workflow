@@ -55,7 +55,7 @@ Update the agent guide as part of any change to agreed priorities or architectur
 
 ## Prove the handoff
 
-For a first pass, fill in the current priority, a way to check it and what to try next. Add detail to the other sections when it helps the work in front of you. Open the **target project** in a fresh agent session and ask it this. Repeat in each client you’ll use, and check that each one reads the project guide. If a client uses its own instruction file, point it to the shared guide.
+For a first pass, fill in the current priority, a way to check it and what to try next. Add detail to the other sections when it helps the work in front of you. Open the **target project** in a fresh agent session and ask it this. Repeat in each client you’ll use, and check that each one reads the project guide. Codex reads `AGENTS.md`. Claude Code 2.1.277 or later reads it too, but by default only when there’s no `CLAUDE.md` in the project or a folder above it. If you have a `CLAUDE.md`, or use an older version, add a line containing `@AGENTS.md` to the project’s `CLAUDE.md` so both agents share one guide. [Claude Code project instructions](https://code.claude.com/docs/en/memory)
 
 > Read the agent guide and handoff. What are we working on, how would you check it and which note would you read if I asked for ideas? Don’t open the note or change anything.
 
@@ -85,7 +85,7 @@ A project note can start with just this Markdown.
 
 If you use another notes app, replace the Obsidian instructions in the project guide. You can paste one idea into the session and tick it off yourself. Leave automatic pickup off until you have a way to read and claim the same item safely.
 
-If you use Codex, you can [pilot the inbox skill](inbox-automation.md#pilot-the-inbox-skill) after this check. Copy it separately when you want to try it in a project.
+If you use Codex or Claude, you can [pilot the inbox skill](inbox-automation.md#pilot-the-inbox-skill) after this check. Copy it separately when you want to try it in a project.
 
 ## Repeat for each project
 

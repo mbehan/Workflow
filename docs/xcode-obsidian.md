@@ -1,6 +1,8 @@
-# Connect Xcode's Codex agent to Obsidian
+# Connect Xcode's agents to Obsidian
 
-Tested with Xcode 27.3. This connects the agent **inside Xcode** to the local vault. The regular Codex setup used by T3 can connect directly over HTTPS. Xcode has its own Codex config, and its plug-in importer dropped the bearer-token environment setting from our HTTPS entry. The imported server appeared in Settings but returned HTTP 401. A plug-in that launches a local stdio bridge worked. [Apple's agent setup guide](https://developer.apple.com/documentation/Xcode/extending-and-customizing-agents)
+Tested with Xcode 27.3. This connects the Codex and Claude agents **inside Xcode** to the local vault. I’ve verified a vault read with Codex. For Claude, I’ve only confirmed that Xcode generated a Claude manifest when it imported the same plug-in, so run the [check below](#import-and-verify) before relying on it.
+
+The regular Codex and Claude setups used by T3 can connect directly over HTTPS. Xcode has its own config for each agent. When I set up Codex, the plug-in importer dropped the bearer-token environment setting from our HTTPS entry. The imported server appeared in Settings but returned HTTP 401. A plug-in that launches a local stdio bridge worked. [Apple's agent setup guide](https://developer.apple.com/documentation/Xcode/extending-and-customizing-agents)
 
 ## Prepare the plug-in
 
@@ -54,8 +56,8 @@ Save the CA certificate from your Obsidian Local REST API settings as `.local/ob
 
 ## Import and verify
 
-1. In **Xcode → Settings → Intelligence → Plug-ins → Add Plug-in → Add from file**, select the `.local/obsidian-mcp-bridge` folder. Import **obsidian-authenticated**. Leave Obsidian running with the correct vault open.
-2. Quit Xcode. If an earlier manual setup left a `[mcp_servers.obsidian-vault]` entry with `enabled = false` in `~/Library/Developer/Xcode/CodingAssistant/codex/config.toml`, back up the file locally and remove that stale stanza. It overrode the imported server on our Mac.
-3. Reopen Xcode, start a fresh Codex chat and ask it to use `obsidian-vault` → `vault_read` to read a known inbox. Ask it to report tool errors and stop if the tool is unavailable. Look for a successful **Vault Read** in the transcript. A correct answer can also come from a fallback filesystem read.
+1. In **Xcode → Settings → Intelligence → Plug-ins → Add Plug-in → Add from file**, select the `.local/obsidian-mcp-bridge` folder. Import **obsidian-authenticated**. The recipe writes a Codex manifest and Xcode adds the Claude one to its imported copy. Leave Obsidian running with the correct vault open.
+2. Quit Xcode. For Codex, if an earlier manual setup left a `[mcp_servers.obsidian-vault]` entry with `enabled = false` in `~/Library/Developer/Xcode/CodingAssistant/codex/config.toml`, back up the file locally and remove that stale stanza. It overrode the imported server on our Mac.
+3. Reopen Xcode, start a fresh chat with each agent you use and ask it to use `obsidian-vault` → `vault_read` to read a known inbox. Ask it to report tool errors and stop if the tool is unavailable. Look for a successful **Vault Read** in the transcript. A correct answer can also come from a fallback filesystem read.
 
 An old direct-HTTPS plug-in can still produce 401s alongside the bridge. If you imported one during troubleshooting, remove that earlier plug-in from Xcode Settings. If the bridge itself fails to start, check the launcher and Node paths, GUI key availability, and the certificate for the active vault.

@@ -1,6 +1,6 @@
 # Workflow
 
-This is how I use coding agents on my side projects. I’ve put the [docs](docs/README.md), [templates](templates/project), [inbox skill](.agents/skills/inbox-workflow/SKILL.md) and helper scripts here in case you’d like to [try any of it yourself](#add-this-workflow-to-a-project).
+This is how I use coding agents, currently Codex and Claude, on my side projects. I’ve put the [docs](docs/README.md), [templates](templates/project), [inbox skill](.agents/skills/inbox-workflow/SKILL.md) and helper scripts here in case you’d like to [try any of it yourself](#add-this-workflow-to-a-project).
 
 The work I enjoy most in these projects is hands-on interactive and iterative development but I also want to support asynchronous workflows that allow me to take advantage of idle computation / available tokens, and to let me get things done while I'm away from my Mac.
 
@@ -102,7 +102,7 @@ My current selection is listed below, each should be easy enough to swap out wit
 | Tool | What I use it for |
 | --- | --- |
 | [T3 Code](https://github.com/pingdotgg/t3code) | Work with agents on my Mac and iPhone, and run unattended tasks on my Mac. |
-| [Codex](https://openai.com/codex/) | Plan, implement and review changes with a coding agent. |
+| [Codex](https://openai.com/codex/) and [Claude Code](https://claude.com/claude-code) | Plan, implement and review changes with a coding agent. Both use the same project guide, inbox skill and handoff, so either can pick up where the other left off. |
 | [GitHub](https://docs.github.com/en/pull-requests) | Open pull requests and review code. |
 | [Xcode](https://developer.apple.com/xcode/) | Build, run and debug iOS apps. |
 | [VS Code](https://code.visualstudio.com/) | Edit and run my other projects. |

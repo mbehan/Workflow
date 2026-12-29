@@ -2,7 +2,7 @@
 
 Add automation when it helps. You can try a [weekday check](#optional-weekday-check), a [webhook for fresh `#ready` edits](#from-iphone-edit-to-mac-trigger) or [overnight exploration](#overnight-exploration) as separate steps. Give each project its own inbox and T3 tasks. For webhooks, use a separate URL and local job key per project. If you add [voice capture](#triage-transcripts-from-iphone-shortcuts), share it across the vault.
 
-For Codex sessions, you can [pilot the optional inbox skill](#pilot-the-inbox-skill). The full prompts below can also be used on their own.
+For Codex or Claude sessions, you can [pilot the optional inbox skill](#pilot-the-inbox-skill). The full prompts below can also be used on their own.
 
 Choose the provider and model for each task in T3. Verify that the actual task session can reach the project and its tools when you add a provider or switch models. Start each new connection in read-only mode in T3. The agent reads the inbox over Obsidian MCP and recommends at most one task. It leaves the note and checkout untouched. Scheduled triage may suggest an untagged task. Change-triggered triage looks only for `#ready`.
 
@@ -135,12 +135,22 @@ In **T3 → Settings → Scheduled tasks**, append the following to each pickup 
 
 ## Pilot the inbox skill
 
-Copy [the inbox skill](../.agents/skills/inbox-workflow/SKILL.md) to `.agents/skills/inbox-workflow/SKILL.md` in the project you want to try. Keep the inbox path, integration branch, checks and release permissions in the project's guide or private task configuration. Commit the skill to the base the scheduled worktree will start from. A disposable skill was invoked in Xcode and in a fresh scheduled T3 run. In the scheduled test, an uncommitted file in the main checkout was absent from the new worktree.
+Codex looks for project skills in `.agents/skills` and Claude looks in `.claude/skills`. Keep one copy and link to it so both agents follow the same steps.
 
-Start with a separate one-time T3 task and a fresh session. Give it the project's configuration and use this prompt.
+1. Copy [the inbox skill](../.agents/skills/inbox-workflow/SKILL.md) to `.agents/skills/inbox-workflow/SKILL.md` in the project you want to try.
+2. If you use Claude, run this from the top of that project.
+
+```sh
+mkdir -p .claude/skills
+ln -s ../../.agents/skills/inbox-workflow .claude/skills/inbox-workflow
+```
+
+Keep the inbox path, integration branch, checks and release permissions in the project's guide or private task configuration. Commit the skill, and the link if you made one, to the base the scheduled worktree will start from. With Codex, a disposable skill was invoked in Xcode and in a fresh scheduled T3 run. In the scheduled test, an uncommitted file in the main checkout was absent from the new worktree.
+
+Start with a separate one-time T3 task and a fresh session. Give it the project's configuration and use this prompt. It’s written for Codex. For Claude, replace `$inbox-workflow` with `/inbox-workflow` here and in later prompts.
 
 > Use $inbox-workflow in suggest mode. Do a ready-only dry run and recommend at most one task. Report missing access. Make no changes.
 
-Check that the transcript shows the agent loading the skill, reading the intended note and leaving the note and checkout untouched. Try an inbox with an unchecked `#ready` item, a `#manual #ready` item and a `#discuss #ready` item. Only the first is eligible for pickup. Try the same prompt in a fresh Xcode Codex session if you use both clients.
+Check that the transcript shows the agent loading the skill, reading the intended note and leaving the note and checkout untouched. Try an inbox with an unchecked `#ready` item, a `#manual #ready` item and a `#discuss #ready` item. Only the first is eligible for pickup. Repeat the check with each agent and client you use, such as Codex and Claude in T3 and in Xcode.
 
-After the dry run passes, try one authorized ready-only pickup using `$inbox-workflow` and name the expected branch or PR handoff in the prompt. For an overnight pilot, ask for **overnight exploration** instead. Keep configured GitHub watches and feedback instructions with their T3 tasks. On a verified merge or explicit acceptance, invoke the skill in **complete** mode for the exact item and check that it appears once under Completed. Keep the full saved prompts available so you can switch back if either client misses a step.
+After the dry run passes, try one authorized ready-only pickup using `$inbox-workflow` and name the expected branch or PR handoff in the prompt. For an overnight pilot, ask for **overnight exploration** instead. Keep configured GitHub watches and feedback instructions with their T3 tasks. On a verified merge or explicit acceptance, invoke the skill in **complete** mode for the exact item and check that it appears once under Completed. Keep the full saved prompts available so you can switch back if an agent or client misses a step.

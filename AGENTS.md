@@ -2,7 +2,9 @@
 
 Read [the project brief](README.md) and [current handoff](docs/now.md). Use [the working agreement](docs/workflow.md) for intake and [the decision log](docs/decisions.md) for context.
 
-The optional `$inbox-workflow` skill is available for inbox sessions.
+The optional `inbox-workflow` skill is available for inbox sessions. Invoke it as `$inbox-workflow` in Codex or `/inbox-workflow` in Claude. Edit the copy in `.agents/skills`. The one in `.claude/skills` is a symlink to it.
+
+Keep Codex and Claude equally supported. When you change setup, skills or prompts for one, update the other or note the gap.
 
 - Write for someone trying this on a side project for the first time. Keep examples concrete, distinguish experiments from verified steps and make platform-specific setup optional.
 - This project owns the workflow, its starter files and local checks. Do not silently roll a change into other repositories or change the machine's network settings.
