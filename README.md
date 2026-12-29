@@ -13,7 +13,7 @@ The key use cases for this project are that for any dev project I may be working
 
 I already keep notes about each of my projects in Obsidian. I’ve no particular interest in reproducing them as issues or stories, so the agents work directly from my notes.
 
-Each project has an inbox, which is just a checklist in a Markdown file. Here’s what one for the recipe app might look like:
+Each project has an inbox, which is just a checklist in a Markdown file. Here’s what one for a recipe app might look like:
 
 ```md
 - [ ] Keep the ingredients in view while I scroll through the steps
